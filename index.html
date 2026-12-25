@@ -15,7 +15,9 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="tiago.webp" type="image/webp">
+<link rel="icon" href="icon.png" type="image/png">
+<link rel="apple-touch-icon" href="icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Tiago Almeida", "url": "https://tyagow.github.io/", "image": "https://tyagow.github.io/tiago.webp", "sameAs": ["https://github.com/tyagow", "https://www.linkedin.com/in/tyagow/"]}</script>
 <link rel="preload" href="mona-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <noscript><style>nav { position: absolute; } video { display: none; } .dive, .stage { height: auto; } .stage { position: relative; min-height: 100vh; padding: 30vh var(--edge) 60px; } .line { position: relative; inset: auto; margin-top: 1em; } .line:not(.name) { visibility: visible; font-size: clamp(24px, 2.6vw, 40px); } .quiz { display: none; }</style></noscript>
@@ -200,43 +202,12 @@
   <article class="years">
     <div class="wipe">
       <div class="year old">
-        <pre role="img" aria-label="The Java code of 2011 that keeps one enemy from walking into another">    <b>private</b> <b>boolean</b> verificaSeparacao() {
-        <b>return</b> (verificaColisaoComInimigo());
-    }
-    <b>private</b> <b>boolean</b> verificaColisaoComInimigo() {
-            <b>for</b> (<b>int</b> i =0; i &lt; Constantes.<u>inimigos</u>.size();i++) {
-                Inimigo ob = Constantes.<u>inimigos</u>.get(i);
-                <b>if</b> (ob !=<b>this</b>) {
-                <b>if</b> (Constantes.colidecircular(X, Y, sizeX/4, ob.X, ob.Y, ob.sizeX/4)) {
-<i>//                  double dx =  X-ob.X;</i>
-<i>//                  double  dy = Y-ob.Y;</i>
-                        <b>double</b> aux = X;
-                        X=oldx;
-                        <b>if</b> (Constantes.colidecircular(X, Y, sizeX/4, ob.X, ob.Y, ob.sizeX/4)) {
-                            X=aux;
-                            <b>double</b> auxY =Y;
-                            Y=oldy;
-                            <b>if</b> (Constantes.colidecircular(X, Y, sizeX/4, ob.X, ob.Y, ob.sizeX/4)) {
-                                <i>//X=oldx;</i>
-                                Y=auxY;
-                                <b>if</b> (estado !=<u>ATRAS_HEROI</u>&amp;&amp;tipo==ob.tipo) {
-                                    ang = ob.ang-Math.PI;
-                                }
-                                <b>return</b> <b>true</b>;
-                            }
-                        }
-                        vel=maxVel;
-                }
-                }
-            }
-        <b>return</b> <b>false</b>;
-    }
-</pre>
-        <div class="wrap"><b>2011</b><p>A classmate and I made a game at university, in Java. This is our code.</p></div>
+        <img src="survivor-2011.png" width="801" height="592" loading="lazy" alt="The game in 2011, seen from above: a soldier, small towers, one enemy, spots of green, blue and red paint, and boxes with the weapons">
+        <div class="wrap"><b>2011</b><p>Paulo Douglas Tefili Filho and I made a game at university, in Java. This is it.</p></div>
       </div>
       <div class="year new" data-app="https://mortal-survivor-2026.vercel.app/?lang=en" data-title="Mortal Survivor">
         <video muted loop playsinline preload="none" data-cover="survivor.jpg" data-src="survivor.mp4" data-phone="survivor-m.mp4" data-poster="survivor-m.jpg" aria-label="The same game today in 3D: the soldier defends the base at night, in a desert and in a frozen crypt, seen from above, from behind and through his own eyes"></video><noscript><img src="survivor.jpg" alt="The same game today in 3D: the soldier defends the base at night, in a desert and in a frozen crypt, seen from above, from behind and through his own eyes"></noscript>
-        <div class="wrap"><b>2026</b><p>On 25 December I gave that code to my agents. This is the same day.</p></div>
+        <div class="wrap"><b>2026</b><p>On 25 December I gave the old code to my agents. This is the same day.</p></div>
         <a class="go" href="https://mortal-survivor-2026.vercel.app/?lang=en">Defend it here</a>
       </div>
     </div>
@@ -252,7 +223,7 @@
     </div>
     <div class="wrap two">
       <h3>Nave</h3>
-      <div><p>This one was my AI homework in 2011, made with a classmate. The enemy ships followed a list of points, and that was the AI. The agents rebuilt it on the same day. Now a commander tells the ships to split up and attack together, and three giant bosses fight you in three phases each. You choose one of four ships.</p>
+      <div><p>This one was my AI homework in 2011, made with Ricardo Cherobin. The enemy ships followed a list of points, and that was the AI. The agents rebuilt it on the same day. Now a commander tells the ships to split up and attack together, and three giant bosses fight you in three phases each. You choose one of four ships.</p>
       <p class="links"><a href="https://github.com/tyagow/Nave">Read the homework</a></p></div>
     </div>
   </article>

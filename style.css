@@ -176,14 +176,11 @@ footer a:hover { text-decoration: underline; text-decoration-thickness: .06em; t
 .year { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .year.new { margin-top: -100vh; margin-top: -100svh; clip-path: inset(0 0 0 calc(100% - var(--p) * 100%)); background: var(--ink); }
 .year > img, .year > video { width: 100%; height: 100%; object-fit: cover; }
-.old { background: #fff; color: var(--ink); }
-.old pre { padding: clamp(14px, 2.2vw, 36px) var(--edge); font: 500 clamp(13px, 1.62vw, 29px)/1.5 ui-monospace, Menlo, Consolas, monospace; color: #000; }
-.old pre b { display: inline; font: inherit; font-weight: 700; letter-spacing: 0; color: #7f0055; }
-.old pre i { font-style: normal; color: #3f7f5f; }
-.old pre u { text-decoration: none; font-style: italic; color: #0000c0; }
-.year.old::after { background: linear-gradient(to top, #fff 34%, rgb(255 255 255 / .9) 50%, rgb(255 255 255 / 0) 72%); }
+.year.old { background: #3a382f; }
+.year.old > img { image-rendering: pixelated; object-position: 50% 40%; }
 .year::after, .year .wrap { pointer-events: none; }
 .year::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(5 10 16 / .9), rgb(5 10 16 / .5) 26%, rgb(5 10 16 / 0) 58%); }
+.year.old::after { background: linear-gradient(to top, rgb(5 10 16 / .97) 20%, rgb(5 10 16 / .55) 34%, rgb(5 10 16 / 0) 60%); }
 .year .wrap { position: absolute; z-index: 1; left: 0; right: 0; bottom: clamp(28px, 5vh, 64px); }
 .year .wrap b { display: block; font-size: clamp(110px, 25vw, 460px); line-height: .8; font-weight: 800; font-stretch: 112%; letter-spacing: -.055em; margin-left: -.04em; font-variant-numeric: tabular-nums; }
 .moving .year p { opacity: 0; }
