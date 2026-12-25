@@ -79,8 +79,10 @@ figcaption { margin-top: 14px; font-size: 17px; color: var(--soft); }
 .two p + p, .links { margin-top: .9em; }
 .links { display: flex; flex-wrap: wrap; gap: 8px 32px; font-weight: 700; }
 .rider { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.42fr) minmax(0, 1.42fr); margin-top: clamp(48px, 6vw, 96px); align-items: end; }
-.rider > div { padding-right: clamp(20px, 3vw, 52px); }
-.rider p { margin-top: .6em; font-size: clamp(20px, 1.7vw, 26px); line-height: 1.42; }
+.night { margin-top: clamp(48px, 6vw, 96px); }
+.night img { height: min(100vh, 62.5vw); object-position: 50% 45%; }
+.rider > p { padding-right: clamp(20px, 3vw, 52px); }
+.rider p { font-size: clamp(20px, 1.7vw, 26px); line-height: 1.42; }
 .rider > img, .rider > video { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 .stills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 22px); margin-top: clamp(32px, 4vw, 60px); }
 .stills img { width: 100%; }
@@ -134,7 +136,7 @@ footer a:hover { text-decoration: underline; text-decoration-thickness: .06em; t
   .leap .wrap { position: static; padding-block: 72px 36px; }
   .leap h2 { max-width: none; }
   .rider { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .rider > div { grid-column: 1 / -1; padding: 0 0 24px; }
+  .rider > p { grid-column: 1 / -1; padding: 0 0 24px; }
 }
 @media (max-width: 700px) {
   body { font-size: 18px; }
