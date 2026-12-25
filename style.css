@@ -92,7 +92,7 @@ figcaption { margin-top: 14px; font-size: 17px; color: var(--soft); }
 .rider > p { padding-right: clamp(20px, 3vw, 52px); }
 .rider p { font-size: clamp(20px, 1.7vw, 26px); line-height: 1.42; }
 .rider > img, .rider > video { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
-.stills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 22px); margin-top: clamp(32px, 4vw, 60px); }
+.stills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(26px, 2.6vw, 42px) clamp(12px, 1.4vw, 22px); margin-top: clamp(32px, 4vw, 60px); }
 .stills img { width: 100%; }
 .stills a { display: block; text-decoration: none; }
 .stills span { display: block; margin-top: 12px; font-size: clamp(18px, 1.5vw, 23px); font-weight: 700; }
