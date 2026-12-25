@@ -1,36 +1,58 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en" data-linguas="pt en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#15181a">
-<title>Por que o pneu agarra na terra? · Ver por Dentro</title>
-<meta name="description" content="Da trilha à borracha: por que o pneu de cravos agarra na terra, e por que de repente solta.">
+<title data-pt="Por que o pneu agarra na terra? · Ver por Dentro">Why does a tire grip dirt? · Ver por Dentro</title>
+<meta name="description" content="From the trail to the rubber: why a knobby tire grips dirt, and why it suddenly lets go." data-pt-content="Da trilha à borracha: por que o pneu de cravos agarra na terra, e por que de repente solta.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%236b4a30'/><circle cx='16' cy='15' r='9' fill='none' stroke='%23191a1d' stroke-width='4' stroke-dasharray='3 1.3'/><path d='M4 26h24' stroke='%23d8b98a' stroke-width='3'/></svg>">
+<link  rel="manifest" href="../../app-en.webmanifest" data-pt-href="../../app.webmanifest">
+<link  rel="apple-touch-icon" href="../../icones/180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>@view-transition{navigation:auto}::view-transition-old(root){animation-duration:.28s}::view-transition-new(root){animation-duration:.28s}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}.chegando .carregando{background:#15181a var(--quadro) center/cover no-repeat;transition:opacity .7s .55s}.direto .carregando{transition:opacity .5s 60ms}.chegando .carregando>*{opacity:0}.chegando .carregando>i{opacity:1;animation:2.2s step-start both vpd-espera;position:absolute;bottom:18%;left:50%;translate:-50%}@keyframes vpd-espera{0%,99%{opacity:0}}</style><script>((CHAVE, PRAZO) => {
+  try {
+    const raiz = document.documentElement, tema = location.pathname.match(/\/topicos\/([^/]+)\//)?.[1], v = JSON.parse(sessionStorage.getItem(CHAVE) ?? 'null'), fundo = (q) => raiz.style.setProperty('--quadro', `url("${q}")`)
+    if (tema) {
+      if (new URLSearchParams(location.search).get('embed') === '1') return
+      if (v?.tema === tema && v.quadro && Date.now() - v.hora < PRAZO) { fundo(v.quadro); raiz.classList.add('chegando'); if (location.hash) raiz.classList.add('direto') }
+      addEventListener('pagehide', () => { try { const w = JSON.parse(sessionStorage.getItem(CHAVE) ?? 'null'); sessionStorage.setItem(CHAVE, JSON.stringify({ ...(w?.tema === tema ? w : { tema }), voltou: true })) } catch { /* sem armazenamento */ } })
+    } else if (v?.voltou && v.quadro && matchMedia('(prefers-reduced-motion: no-preference)').matches) { fundo(v.quadro); raiz.classList.add('voltando') }
+  } catch { /* sem armazenamento: a página abre como sempre */ }
+})("vpd-passagem",15000)</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ver por Dentro">
-<meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Por que o pneu agarra na terra?">
-<meta property="og:description" content="Da trilha à borracha: por que o pneu de cravos agarra na terra, e por que de repente solta.">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Why does a tire grip dirt?">
+<meta property="og:description" content="From the trail to the rubber: why a knobby tire grips dirt, and why it suddenly lets go.">
 <meta property="og:url" content="https://tyagow.github.io/ver-por-dentro/topicos/pneu-na-terra/">
 <meta property="og:image" content="https://tyagow.github.io/ver-por-dentro/capas/pneu-na-terra.webp">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="900">
-<meta property="og:image:alt" content="Bicicleta de trilha descendo entre árvores, com a roda da frente freando na terra">
+<meta property="og:image:alt" content="Mountain bike heading down between trees, its front wheel braking on the dirt">
 <meta name="twitter:card" content="summary_large_image">
-  <script type="module" crossorigin src="../../assets/pneu-na-terra-PPCQudt8.js"></script>
-  <link rel="modulepreload" crossorigin href="../../assets/lingua-CR-0kxLg.js">
-  <link rel="modulepreload" crossorigin href="../../assets/materiais-BcOteg4E.js">
-  <link rel="modulepreload" crossorigin href="../../assets/BufferGeometryUtils-BOAszG_s.js">
+  <script type="module" crossorigin src="../../assets/pneu-na-terra-BeAh1n8c.js"></script>
+  <link rel="modulepreload" crossorigin href="../../assets/escala-CWphQmCz.js">
+  <link rel="modulepreload" crossorigin href="../../assets/app-BCRx3msH.js">
+  <link rel="modulepreload" crossorigin href="../../assets/three.core-BYoksY3U.js">
+  <link rel="modulepreload" crossorigin href="../../assets/materiais-D5VRN5oL.js">
+  <link rel="modulepreload" crossorigin href="../../assets/simulacao-XCv2Y21D.js">
+  <link rel="modulepreload" crossorigin href="../../assets/medidores-D2__wcCx.js">
+  <link rel="modulepreload" crossorigin href="../../assets/prova-CMkZFosx.js">
+  <link rel="modulepreload" crossorigin href="../../assets/formas-Bd57wNxy.js">
+  <link rel="modulepreload" crossorigin href="../../assets/lugares-Cuu4GQVB.js">
+  <link rel="modulepreload" crossorigin href="../../assets/bicicleta-D1QDB9te.js">
+  <link rel="modulepreload" crossorigin href="../../assets/BufferGeometryUtils-D5qvTtPQ.js">
   <link rel="modulepreload" crossorigin href="../../assets/ceu-Bxyc3OAQ.js">
-  <link rel="stylesheet" crossorigin href="../../assets/materiais-3_jzM9G8.css">
+  <link rel="stylesheet" crossorigin href="../../assets/simulacao-DxvO9-Go.css">
   <link rel="stylesheet" crossorigin href="../../assets/pneu-na-terra-q9JZSVea.css">
 </head>
 <body>
-<canvas class="tela" aria-label="Simulação 3D: arraste para cima para mergulhar"></canvas>
+<canvas class="tela" aria-label="3D simulation: drag up to dive in" data-pt-aria-label="Simulação 3D: arraste para cima para mergulhar"></canvas>
 <div id="ui"></div>
-<div class="carregando"><strong>Por que o pneu agarra na terra?</strong><i></i><span>Montando a trilha…</span></div>
+<div class="carregando"><strong data-pt="Por que o pneu agarra na terra?">Why does a tire grip dirt?</strong><i></i><span data-pt="Montando a trilha…">Building the trail…</span></div>
 <style>.creditos-link{z-index:3;top:calc(env(safe-area-inset-top) + 14px);left:calc(env(safe-area-inset-left) + 122px);color:#f4f1eaa8;text-shadow:0 1px 10px #00000073;align-items:center;min-height:32px;font-size:13px;text-decoration:none;display:flex;position:fixed}html[lang=en] .creditos-link{margin-left:22px}.embutido .creditos-link{display:none}@media (min-width:821px){.creditos-link{top:26px;left:calc(env(safe-area-inset-left) + 138px)}}</style>
-<a class="creditos-link" href="../../creditos/" data-en-href="../../credits/" data-en="Credits">Créditos</a>
+<a class="creditos-link" href="../../credits/" data-pt-href="../../creditos/" data-pt="Créditos">Credits</a>
 </body>
 </html>
