@@ -1,0 +1,1 @@
+var e=new URL(`shrub_04-BfdSU8GG.glb`,import.meta.url).href;export{e as t};

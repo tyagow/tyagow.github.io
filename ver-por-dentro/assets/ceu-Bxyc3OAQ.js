@@ -1,0 +1,1 @@
+var e=new URL(`ceu-BWEMMQPA.hdr`,import.meta.url).href;export{e as t};

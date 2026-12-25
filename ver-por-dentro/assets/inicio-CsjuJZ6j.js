@@ -1,0 +1,1 @@
+import{n as e}from"./lingua-CR-0kxLg.js";for(let t of document.querySelectorAll(`main a`))t.setAttribute(`href`,e(t.getAttribute(`href`)));
