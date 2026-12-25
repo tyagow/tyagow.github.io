@@ -151,7 +151,7 @@
   </div>
 
   <article class="wide">
-    <div class="screen" id="see" data-app="ver-por-dentro/topicos/bateria-de-litio/?embed=1">
+    <div class="screen" data-app="ver-por-dentro/topicos/bateria-de-litio/?embed=1">
       <video muted loop playsinline preload="none" data-cover="battery.jpg" data-src="battery.mp4" aria-label="From an electric bike into its battery, down to the lithium moving between the grains"></video><noscript><img src="battery.jpg" alt="From an electric bike into its battery, down to the lithium moving between the grains"></noscript>
       <a class="go" href="ver-por-dentro/topicos/bateria-de-litio/">Fly into it</a>
     </div>
@@ -230,35 +230,37 @@
 </pre>
         <div class="wrap"><b>2011</b><p>A classmate and I made a game at university, in Java. This is our code.</p></div>
       </div>
-      <div class="year new">
+      <div class="year new" data-app="https://mortal-survivor-2026.vercel.app/" data-title="Mortal Survivor">
         <video muted loop playsinline preload="none" data-cover="survivor.jpg" data-src="survivor.mp4" data-phone="survivor-m.mp4" data-poster="survivor-m.jpg" aria-label="The same game today in 3D: the soldier defends the base at night, seen from above, from behind and through his own eyes"></video><noscript><img src="survivor.jpg" alt="The same game today in 3D: the soldier defends the base at night, seen from above, from behind and through his own eyes"></noscript>
         <div class="wrap"><b>2026</b><p>On 25 December I gave that code to my agents. This is the same day.</p></div>
+        <a class="go" href="https://mortal-survivor-2026.vercel.app">Defend it here</a>
       </div>
     </div>
     <div class="wrap two">
       <h3>Mortal Survivor</h3>
       <div><p>The agents read the old Java and kept its rules. The hero still shoots and builds at the same time. The towers still cost 200, 400 and 600, and the base still has 10,000 points of life. The camera is new: it goes from the sky to the eyes of the soldier without a cut.</p>
-      <p class="links"><a href="https://github.com/tyagow/MortalSurvivor">Read the code of 2011</a></p></div>
+      <p>It is in Portuguese. The first minute teaches you while you play.</p>
+      <p class="links"><a class="phone" href="https://mortal-survivor-2026.vercel.app">Play it</a><a href="https://github.com/tyagow/MortalSurvivor">Read the code of 2011</a></p></div>
     </div>
-    <div class="wrap ships">
-      <img src="nave.webp" width="1280" height="800" loading="lazy" alt="A white ship shoots a long metal snake of 25 rings among green rocks in space">
-      <img src="nave-2.webp" width="1280" height="800" loading="lazy" alt="The same ship flies into a purple tunnel, where a red shield covers half of the way">
+    <div class="screen flight" data-app="https://nave-2026.vercel.app/" data-title="Nave">
+      <video muted loop playsinline preload="none" data-cover="nave.jpg" data-src="nave.mp4" data-phone="nave-m.mp4" aria-label="A white and red ship fights a battleship among purple rocks, and the camera flies around the explosion"></video><noscript><img src="nave.jpg" alt="A white and red ship in front of an explosion"></noscript>
+      <a class="go" href="https://nave-2026.vercel.app">Fly it here</a>
     </div>
     <div class="wrap two">
       <h3>Nave</h3>
-      <div><p>This one was my AI homework in 2011, made with a classmate. The enemy ships followed a list of points, and that was the AI. The agents rebuilt it on the same day. Now a commander tells the ships to split up and attack together.</p>
+      <div><p>This one was my AI homework in 2011, made with a classmate. The enemy ships followed a list of points, and that was the AI. The agents rebuilt it on the same day. Now a commander tells the ships to split up and attack together. It is in Portuguese too.</p>
       <p class="links"><a href="https://github.com/tyagow/Nave">Read the homework</a></p></div>
     </div>
   </article>
 
   <article class="wide shelf">
     <div class="screen" data-app="https://shelf-rivals.vercel.app/">
-      <video muted loop playsinline preload="none" data-cover="shelf.jpg" data-src="shelf.mp4" aria-label="Small fighters throwing things between the shelves of a room"></video><noscript><img src="shelf.jpg" alt="Small fighters throwing things between the shelves of a room"></noscript>
+      <video muted loop playsinline preload="none" data-cover="shelf.jpg" data-src="shelf.mp4" data-phone="shelf-m.mp4" aria-label="A green fighter and a red one jump between shelves under neon lights, open portals and knock the books down"></video><noscript><img src="shelf.jpg" alt="Two small fighters between shelves under neon lights, with portals opening and books in the air"></noscript>
       <a class="go" href="https://shelf-rivals.vercel.app">Fight here</a>
     </div>
     <div class="wrap two">
       <h3>Shelf Rivals</h3>
-      <div><p>A fighting game for the phone, set on the shelves of a room. One against one, or two against two.</p></div>
+      <div><p>A fighting game on the shelves of a room. The books and boxes fly when you hit them, and you choose one of three powers: crush, pierce or teleport. Fight the machine, or meet another person online.</p></div>
     </div>
   </article>
 </section>
@@ -380,17 +382,19 @@ if (!calm) {
 })();
 /* On a computer the games and the simulations open inside the page. On a phone they get the whole screen. */
 const inside = (e) => !(phone || e.metaKey || e.ctrlKey || e.shiftKey);
-const play = (box, url, title) => {
-  box.querySelector('iframe')?.remove(); box.querySelector('.stop')?.remove();
-  const film = box.querySelector('video'), go = box.querySelector('.go'), app = document.createElement('iframe'), stop = document.createElement('button');
+const play = (url, title) => {
+  const room = document.createElement('dialog'), app = document.createElement('iframe'), bar = document.createElement('div'), name = document.createElement('b'), stop = document.createElement('button');
+  room.className = 'play'; room.ariaLabel = name.textContent = title; stop.type = 'button'; stop.textContent = 'Back to the page';
   app.src = url; app.title = title; app.allow = 'fullscreen; autoplay; gamepad';
-  stop.type = 'button'; stop.className = 'go stop'; stop.textContent = 'Close';
-  stop.addEventListener('click', () => { app.remove(); stop.remove(); film.hidden = go.hidden = false; go.focus(); });
-  film.pause(); film.hidden = go.hidden = true; box.append(app, stop); app.focus({ preventScroll: true });
-  box.scrollIntoView({ block: 'center', behavior: calm ? 'instant' : 'smooth' });
+  stop.addEventListener('click', () => room.close());
+  room.addEventListener('close', () => { room.remove(); document.documentElement.classList.remove('playing'); document.querySelectorAll('video[data-src]').forEach((v) => { seen.unobserve(v); seen.observe(v); }); });
+  bar.append(name, stop); room.append(app, bar); document.body.append(room);
+  document.documentElement.classList.add('playing'); // the keys of the game must not move the page
+  document.querySelectorAll('video').forEach((v) => v.pause());
+  room.showModal(); app.focus();
 };
-document.querySelectorAll('[data-app]').forEach((box) => box.querySelector('.go').addEventListener('click', (e) => { if (inside(e)) { e.preventDefault(); play(box, box.dataset.app, box.parentElement.querySelector('h3').textContent); } }));
-document.querySelectorAll('[data-see]').forEach((a) => a.addEventListener('click', (e) => { if (inside(e)) { e.preventDefault(); play(document.getElementById('see'), a.dataset.see, a.textContent); } }));
+document.querySelectorAll('[data-app]').forEach((box) => box.querySelector('.go').addEventListener('click', (e) => { if (inside(e)) { e.preventDefault(); play(box.dataset.app, box.dataset.title ?? box.parentElement.querySelector('h3').textContent); } }));
+document.querySelectorAll('[data-see]').forEach((a) => a.addEventListener('click', (e) => { if (inside(e)) { e.preventDefault(); play(a.dataset.see, a.textContent); } }));
 </script>
 </body>
 </html>

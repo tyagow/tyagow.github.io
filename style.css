@@ -70,12 +70,17 @@ figcaption { margin-top: 14px; font-size: 17px; color: var(--soft); }
 .head { display: flex; align-items: end; justify-content: space-between; gap: 28px; }
 .head img { width: clamp(120px, 16vw, 240px); }
 .screen { position: relative; height: min(88vh, 56.25vw); background: var(--ink); }
-.screen video, .screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
+.screen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
 .shelf .screen { height: min(84vh, 46vw); }
 .go { position: absolute; right: var(--edge); bottom: clamp(20px, 3vw, 44px); padding: .62em 1.1em .66em; background: #fff; color: var(--ink); font: 700 clamp(22px, 2.2vw, 34px)/1 "Mona", sans-serif; letter-spacing: -.015em; text-decoration: none; border: 0; cursor: pointer; }
 .go:hover { background: #ffb238; }
-.stop { bottom: auto; top: 100%; background: var(--copper); color: #fff; font-size: 17px; }
-.stop:hover { background: var(--ink); }
+.playing { overflow: hidden; scrollbar-gutter: stable; }
+.play { width: 100vw; height: 100dvh; max-width: none; max-height: none; border: 0; padding: 0; background: var(--ink); color: #fff; }
+.play[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.play iframe { width: 100%; height: 100%; border: 0; }
+.play div { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 10px var(--edge); font-size: 18px; }
+.play button { font: 700 18px/1 "Mona", sans-serif; padding: .7em 1em .74em; border: 0; background: #fff; color: var(--ink); cursor: pointer; }
+.play button:hover { background: #ffb238; }
 [hidden] { display: none !important; }
 .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: 16px clamp(28px, 5vw, 88px); margin-top: clamp(28px, 3.4vw, 52px); }
 .two p, .mission .two p, .veto p, .rest p { font-size: clamp(20px, 1.7vw, 26px); line-height: 1.42; max-width: 32em; }
@@ -184,8 +189,9 @@ footer a:hover { text-decoration: underline; text-decoration-thickness: .06em; t
 .moving .year p { opacity: 0; }
 .year p { transition: opacity .3s; margin-top: clamp(18px, 3vh, 36px); font-size: clamp(22px, 2.3vw, 38px); line-height: 1.25; font-weight: 500; letter-spacing: -.012em; max-width: 24em; }
 
-.ships { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 22px); margin-top: clamp(64px, 8vw, 120px); }
-.ships img { width: 100%; }
+.flight { margin-top: clamp(64px, 8vw, 120px); }
+.year .go { z-index: 2; bottom: clamp(28px, 5vh, 64px); }
+.links .phone { display: none; }
 
 /* The 25 drafts */
 .method .lead { margin-top: clamp(24px, 3vw, 44px); }
@@ -221,7 +227,8 @@ footer a:hover { text-decoration: underline; text-decoration-thickness: .06em; t
   .sheet { min-height: 0; }
   .pile { grid-template-columns: repeat(9, minmax(0, 1fr)); row-gap: 14px; }
   .wipe { height: 200vh; }
-  .ships { grid-template-columns: minmax(0, 1fr); }
+  .year .go { display: none; }
+  .links .phone { display: inline; }
 }
 @media (prefers-reduced-motion: reduce) { .wipe { height: auto; } .year { position: relative; } .year.new { margin-top: 0; clip-path: none; } .year.new .wrap { bottom: 72px; } .sheet s { animation: none; } .pile button { transition: none; } }
 
