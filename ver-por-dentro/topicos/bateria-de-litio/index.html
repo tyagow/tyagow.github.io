@@ -7,20 +7,6 @@
 <title data-pt="O que anda dentro da bateria? · Ver por Dentro">What moves inside the battery? · Ver por Dentro</title>
 <meta name="description" content="From an electric bike to carbon sheets: what moves in a lithium battery, and why charging fast in the cold damages it." data-pt-content="Da bicicleta elétrica às folhas de carbono: o que se move na bateria de lítio, e por que carregar rápido no frio a estraga.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230d4a4d'/><rect x='11' y='7' width='10' height='19' rx='2.5' fill='none' stroke='%23f4f1ea' stroke-width='2'/><rect x='14' y='4' width='4' height='3' fill='%23f4f1ea'/><rect x='13' y='15' width='6' height='9' rx='1' fill='%23f2b45c'/></svg>">
-<link  rel="manifest" href="../../app-en.webmanifest" data-pt-href="../../app.webmanifest">
-<link  rel="apple-touch-icon" href="../../icones/180.png">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<style>@view-transition{navigation:auto}::view-transition-old(root){animation-duration:.28s}::view-transition-new(root){animation-duration:.28s}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}.chegando .carregando{background:#15181a var(--quadro) center/cover no-repeat;transition:opacity .7s .55s}.direto .carregando{transition:opacity .5s 60ms}.chegando .carregando>*{opacity:0}.chegando .carregando>i{opacity:1;animation:2.2s step-start both vpd-espera;position:absolute;bottom:18%;left:50%;translate:-50%}@keyframes vpd-espera{0%,99%{opacity:0}}</style><script>((CHAVE, PRAZO) => {
-  try {
-    const raiz = document.documentElement, tema = location.pathname.match(/\/topicos\/([^/]+)\//)?.[1], v = JSON.parse(sessionStorage.getItem(CHAVE) ?? 'null'), fundo = (q) => raiz.style.setProperty('--quadro', `url("${q}")`)
-    if (tema) {
-      if (new URLSearchParams(location.search).get('embed') === '1') return
-      if (v?.tema === tema && v.quadro && Date.now() - v.hora < PRAZO) { fundo(v.quadro); raiz.classList.add('chegando'); if (location.hash) raiz.classList.add('direto') }
-      addEventListener('pagehide', () => { try { const w = JSON.parse(sessionStorage.getItem(CHAVE) ?? 'null'); sessionStorage.setItem(CHAVE, JSON.stringify({ ...(w?.tema === tema ? w : { tema }), voltou: true })) } catch { /* sem armazenamento */ } })
-    } else if (v?.voltou && v.quadro && matchMedia('(prefers-reduced-motion: no-preference)').matches) { fundo(v.quadro); raiz.classList.add('voltando') }
-  } catch { /* sem armazenamento: a página abre como sempre */ }
-})("vpd-passagem",15000)</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ver por Dentro">
 <meta property="og:locale" content="en_US">
@@ -32,18 +18,13 @@
 <meta property="og:image:height" content="900">
 <meta property="og:image:alt" content="Battery layers in cross-section, with lithium ions passing through">
 <meta name="twitter:card" content="summary_large_image">
-  <script type="module" crossorigin src="../../assets/bateria-de-litio-DtYyfQIq.js"></script>
-  <link rel="modulepreload" crossorigin href="../../assets/escala-CWphQmCz.js">
-  <link rel="modulepreload" crossorigin href="../../assets/app-BCRx3msH.js">
-  <link rel="modulepreload" crossorigin href="../../assets/three.core-BYoksY3U.js">
-  <link rel="modulepreload" crossorigin href="../../assets/materiais-D5VRN5oL.js">
-  <link rel="modulepreload" crossorigin href="../../assets/simulacao-XCv2Y21D.js">
-  <link rel="modulepreload" crossorigin href="../../assets/prova-CMkZFosx.js">
-  <link rel="modulepreload" crossorigin href="../../assets/BufferGeometryUtils-D5qvTtPQ.js">
-  <link rel="modulepreload" crossorigin href="../../assets/mao-C8EN9rzM.js">
-  <link rel="modulepreload" crossorigin href="../../assets/corpo-BQ3b3Z29.js">
-  <link rel="modulepreload" crossorigin href="../../assets/mao-0Sl2zvMd.js">
-  <link rel="stylesheet" crossorigin href="../../assets/simulacao-DxvO9-Go.css">
+  <script type="module" crossorigin src="../../assets/bateria-de-litio-dy0Qubm3.js"></script>
+  <link rel="modulepreload" crossorigin href="../../assets/lingua-CR-0kxLg.js">
+  <link rel="modulepreload" crossorigin href="../../assets/materiais-BcOteg4E.js">
+  <link rel="modulepreload" crossorigin href="../../assets/BufferGeometryUtils-BOAszG_s.js">
+  <link rel="modulepreload" crossorigin href="../../assets/mao-c1vXEHX5.js">
+  <link rel="modulepreload" crossorigin href="../../assets/corpo-HykcCZX1.js">
+  <link rel="stylesheet" crossorigin href="../../assets/materiais-3_jzM9G8.css">
   <link rel="stylesheet" crossorigin href="../../assets/bateria-de-litio-OdxfhaG9.css">
 </head>
 <body>
