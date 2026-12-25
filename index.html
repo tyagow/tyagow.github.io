@@ -42,6 +42,17 @@
 
 <section class="research wrap" id="research">
   <h2>Language models, 20 months before ChatGPT</h2>
+  <div class="quiz">
+    <p class="lead">Our model wrote this question in 2021, with the four answers. What do you say?</p>
+    <p class="ask" id="ask">An 80-year-old female falls out of her wheelchair and on to the floor in the clinic waiting area. She is on oxygen and has an indwelling catheter. The nurse begins to set up equipment and ask questions to assess the client’s complaints. When assessing this client, the nurse is primarily concerned with:</p>
+    <div class="options" role="group" aria-labelledby="ask">
+      <button type="button">Pain level and location</button>
+      <button type="button" data-right>Breathing and respiratory status</button>
+      <button type="button">Capillary refill and sensation in all extremities</button>
+      <button type="button">Mental status</button>
+    </div>
+    <p class="reply" aria-live="polite"></p>
+  </div>
   <div class="gen">
     <figure>
       <picture><source media="(max-width: 700px)" srcset="generate-m.webp" width="840" height="740"><img src="generate.webp" width="1270" height="1038" loading="lazy" alt="The Generate screen: a nursing question written by the model, eight possible answers to choose from, and quality metrics beside it"></picture>
@@ -91,6 +102,64 @@
       <p>The agents write the code. I decide what gets built and what gets thrown away.</p>
     </div>
   </div>
+
+  <article class="years">
+    <div class="wipe">
+      <div class="year old">
+        <pre role="img" aria-label="The Java code of 2011 that keeps one enemy from walking into another">    <b>private</b> <b>boolean</b> verificaSeparacao() {
+        <b>return</b> (verificaColisaoComInimigo());
+    }
+    <b>private</b> <b>boolean</b> verificaColisaoComInimigo() {
+            <b>for</b> (<b>int</b> i =0; i &lt; Constantes.<u>inimigos</u>.size();i++) {
+                Inimigo ob = Constantes.<u>inimigos</u>.get(i);
+                <b>if</b> (ob !=<b>this</b>) {
+                <b>if</b> (Constantes.colidecircular(X, Y, sizeX/4, ob.X, ob.Y, ob.sizeX/4)) {
+<i>//                  double dx =  X-ob.X;</i>
+<i>//                  double  dy = Y-ob.Y;</i>
+                        <b>double</b> aux = X;
+                        X=oldx;
+                        <b>if</b> (Constantes.colidecircular(X, Y, sizeX/4, ob.X, ob.Y, ob.sizeX/4)) {
+                            X=aux;
+                            <b>double</b> auxY =Y;
+                            Y=oldy;
+                            <b>if</b> (Constantes.colidecircular(X, Y, sizeX/4, ob.X, ob.Y, ob.sizeX/4)) {
+                                <i>//X=oldx;</i>
+                                Y=auxY;
+                                <b>if</b> (estado !=<u>ATRAS_HEROI</u>&amp;&amp;tipo==ob.tipo) {
+                                    ang = ob.ang-Math.PI;
+                                }
+                                <b>return</b> <b>true</b>;
+                            }
+                        }
+                        vel=maxVel;
+                }
+                }
+            }
+        <b>return</b> <b>false</b>;
+    }
+</pre>
+        <div class="wrap"><b>2011</b><p>A classmate and I made a game at university, in Java. This is our code.</p></div>
+      </div>
+      <div class="year new">
+        <video muted loop playsinline preload="none" poster="survivor.jpg" data-src="survivor.mp4" data-phone="survivor-m.mp4" data-poster="survivor-m.jpg" aria-label="The same game today in 3D: the soldier defends the base at night, seen from above, from behind and through his own eyes"></video>
+        <div class="wrap"><b>2026</b><p>On 25 December I gave that code to my agents. This is the same day.</p></div>
+      </div>
+    </div>
+    <div class="wrap two">
+      <h3>Mortal Survivor</h3>
+      <div><p>The agents read the old Java and kept its rules. The hero still shoots and builds at the same time. The towers still cost 200, 400 and 600, and the base still has 10,000 points of life. The camera is new: it goes from the sky to the eyes of the soldier without a cut.</p>
+      <p class="links"><a href="https://github.com/tyagow/MortalSurvivor">Read the code of 2011</a></p></div>
+    </div>
+    <div class="wrap ships">
+      <img src="nave.webp" width="1280" height="800" loading="lazy" alt="A white ship shoots a long metal snake of 25 rings among green rocks in space">
+      <img src="nave-2.webp" width="1280" height="800" loading="lazy" alt="The same ship flies into a purple tunnel, where a red shield covers half of the way">
+    </div>
+    <div class="wrap two">
+      <h3>Nave</h3>
+      <div><p>This one was my AI homework in 2011, made with a classmate. The enemy ships followed a list of points, and that was the AI. The agents rebuilt it on the same day. Now a commander tells the ships to split up and attack together.</p>
+      <p class="links"><a href="https://github.com/tyagow/Nave">Read the homework</a></p></div>
+    </div>
+  </article>
 
   <article class="wide">
     <div class="screen" data-app="https://flowy.bike/jogo/?lang=en">
@@ -179,8 +248,14 @@
 <section class="method" id="method">
   <div class="wrap">
     <h2>How I get work I can trust from AI agents</h2>
+    <p class="lead">One agent writes, and another one reads with the records open. On 22 December the writer made 25 drafts of posts about my projects. 16 of them never went out. These are all 25.</p>
+    <div class="desk" hidden>
+      <div class="sheet" tabindex="-1"><p class="where"></p><div class="text"></div></div>
+      <div class="why" aria-live="polite"><p class="verdict"></p><p class="reason"></p><button type="button" class="next">Next draft</button></div>
+    </div>
+    <ol class="pile" aria-label="The 25 drafts" hidden></ol>
+    <p class="key" hidden><span><i class="off"></i>Stopped, 16</span><span><i></i>Approved, 9</span></p>
     <dl>
-      <div><dt>One agent makes it. Another one approves it.</dt><dd>On 22 December one agent wrote 25 posts for my apps. The checks refused 16 before I saw any.</dd></div>
       <div><dt>Agents also look for what nobody asked about.</dt><dd>In one week 176 people opened the shop in my game and nobody bought. An agent found out why: the buy button was hidden behind a timer.</dd></div>
       <div><dt>Results are read by code, never by a model.</dt><dd>One test needed 1,000 laps in the game and got 488. The system wrote “lost” and moved on.</dd></div>
       <div><dt>The limits are in the machine, not in the prompt.</dt><dd>My agent that only reads runs where macOS blocks writing. A bad instruction hidden in a text cannot change a file.</dd></div>
@@ -247,11 +322,53 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, phone = mat
 
 /* Films play only while they are on the screen. */
 const seen = new IntersectionObserver((list) => list.forEach(({ target: v, isIntersecting }) => {
-  if (isIntersecting && !v.src) v.src = v.dataset.src;
+  if (isIntersecting && !v.src) v.src = phone && v.dataset.phone || v.dataset.src;
   if (isIntersecting && !calm) v.play().catch(() => {}); else v.pause();
 }), { rootMargin: '10%' });
 document.querySelectorAll('video[data-src]').forEach((v) => { seen.observe(v); if (calm) v.controls = true; });
 
+/* The question that the model wrote in 2021. */
+{
+  const quiz = document.querySelector('.quiz'), all = [...quiz.querySelectorAll('button')], reply = quiz.querySelector('.reply');
+  all.forEach((b) => b.addEventListener('click', () => {
+    const right = 'right' in b.dataset;
+    if (quiz.classList.contains('done')) return;
+    quiz.classList.add('done'); all.forEach((o) => { o.ariaDisabled = 'true'; if ('right' in o.dataset) o.classList.add('right'); });
+    if (!right) b.classList.add('wrong');
+    reply.textContent = (right ? 'Yes, that is the answer in our paper.' : 'The answer in our paper is breathing.') + ' We printed this question there in June 2021. ChatGPT opened 17 months later.';
+  }));
+}
+/* 2011 becomes 2026 as the page moves. */
+if (!calm) {
+  const wipe = document.querySelector('.wipe'), film = wipe.querySelector('video');
+  if (phone) film.poster = film.dataset.poster;
+  const move = () => { const r = wipe.getBoundingClientRect(), p = (-r.top / (r.height - innerHeight) - .12) / .62; const q = Math.min(1, Math.max(0, p)); wipe.style.setProperty('--p', q.toFixed(4)); wipe.classList.toggle('moving', q > .02 && q < .98); };
+  addEventListener('scroll', move, { passive: true }); addEventListener('resize', move); move();
+}
+/* The 25 drafts of 22 December, word for word. */
+(async () => {
+  const pile = document.querySelector('.pile'), at = (q) => document.querySelector(q);
+  const list = await fetch('drafts.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  if (!list) { at('.method .lead').append(' They did not load. Open the page again to read them.'); return; }
+  const open = (i) => { show(i); const sheet = at('.sheet'), top = sheet.getBoundingClientRect().top; sheet.focus({ preventScroll: true }); if (top < 0 || top > innerHeight * .7) sheet.scrollIntoView({ behavior: calm ? 'instant' : 'smooth' }); };
+  const words = (d, box) => box.replaceChildren(...d.text.split('\n').filter(Boolean).map((line) => {
+    const p = document.createElement('p'); let rest = line;
+    for (const c of d.cut ?? []) { const i = rest.indexOf(c); if (i < 0) continue; const s = document.createElement('s'); s.textContent = c; p.append(rest.slice(0, i), s); rest = rest.slice(i + c.length); }
+    p.append(rest); return p;
+  }));
+  let now = 0;
+  const show = (i) => {
+    const d = list[now = i], verdict = at('.verdict'), reason = at('.reason');
+    at('.where').textContent = `Draft ${i + 1} of 25, for ${d.where}`; words(d, at('.sheet .text')); at('.sheet').classList.toggle('short', d.text.length < 330);
+    verdict.textContent = d.why ? 'Stopped' : 'Approved'; verdict.classList.toggle('stop-it', !!d.why); reason.textContent = d.why ?? 'Everything it says is in the records.';
+    if (d.url) { const a = document.createElement('a'); a.href = d.url; a.textContent = 'See the post'; reason.append(' ', a); }
+    pile.querySelectorAll('button').forEach((b, k) => { if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+  };
+  list.forEach((d, i) => { const li = document.createElement('li'), b = document.createElement('button'), t = document.createElement('span'); b.type = 'button'; b.ariaLabel = `Draft ${i + 1}, ${d.why ? 'stopped' : 'approved'}`; t.ariaHidden = 'true'; words(d, t); b.append(t); if (d.why) b.className = 'off'; b.addEventListener('click', () => open(i)); li.append(b); pile.append(li); });
+  at('.next').addEventListener('click', () => open((now + 1) % list.length));
+  show(list.findIndex((d) => d.cut?.[0] === 'I stopped both.'));
+  for (const q of ['.desk', '.pile', '.key']) at(q).hidden = false;
+})();
 /* On a computer the games and the simulations open inside the page. On a phone they get the whole screen. */
 const inside = (e) => !(phone || e.metaKey || e.ctrlKey || e.shiftKey);
 const play = (box, url, title) => {
