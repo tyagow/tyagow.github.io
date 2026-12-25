@@ -83,7 +83,7 @@ figcaption { margin-top: 14px; font-size: 17px; color: var(--soft); }
 .night img { height: min(100vh, 62.5vw); object-position: 50% 45%; }
 .rider > p { padding-right: clamp(20px, 3vw, 52px); }
 .rider p { font-size: clamp(20px, 1.7vw, 26px); line-height: 1.42; }
-.rider > img, .rider > video { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.rider > img, .rider > video { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
 .stills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 22px); margin-top: clamp(32px, 4vw, 60px); }
 .stills img { width: 100%; }
 .stills a { display: block; text-decoration: none; }
