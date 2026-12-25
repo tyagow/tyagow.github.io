@@ -1,1 +1,173 @@
-[{"where": "X", "text": "MiniBox, my Mac app, was using 38% to 114% CPU while sitting idle.\n\nThe cause was a pulse animation that never stopped running on the idle icons.\n\nIdle is 0.1% to 1.6% now.", "url": "https://x.com/partiu/status/2135465134214750472"}, {"where": "X", "text": "I can control my Mac assistant with hand gestures in front of the camera.\n\nThe first version used a fast swipe. I dropped it to avoid false clicks.\n\nNow the menu follows my hand 1 to 1 and a pinch confirms.", "url": "https://x.com/partiu/status/2135737865829069004"}, {"where": "X", "text": "\"Make the whip bigger\" is easy to ask an agent for.\n\nGetting the bike straight again just before landing took some work.\n\nhttps://flowy.bike", "url": "https://x.com/partiu/status/2136101629342753187"}, {"where": "LinkedIn", "text": "In 2021 I led the innovation team at Finetune. We were working with GPT-3 on education content, years before coding agents.\n\nFor a paper that year, one expert reviewed 80 questions. 40 of them came from AI. The expert didn't know which ones.\n\nThe median score was 6 out of 7 for the human questions and 5.5 for the AI ones.\n\nIt was a single reviewer, so I wouldn't stretch the result too far. The setup is easy to copy, though.\n\nTake some work your team wrote by hand and some that came from AI. Remove the labels. Ask someone who knows the subject to score all of it, then look up which was which.", "cut": ["The setup is easy to copy, though.", "Take some work your team wrote by hand and some that came from AI. Remove the labels. Ask someone who knows the subject to score all of it, then look up which was which."], "why": "It starts to coach the reader. My rules forbid that."}, {"where": "LinkedIn", "text": "If I spend an hour listening to someone explain a problem and then send an engineer a ticket, I've already decided which details matter.\n\nI might leave out the one thing the engineer would have asked about. I probably won't notice, either.\n\nI'd rather have the engineer building it hear the problem firsthand, from the person who has it.\n\nBefore you write the next ticket, put those two on a call and stay quiet. Write down every question the engineer asks that you wouldn't have thought to put in the ticket.", "cut": ["I probably won't notice, either."], "why": "I never said this. It was written for effect."}, {"where": "X", "text": "First night of my marketing agents running alone. The post attempt died because the Create button wasn't there.\nIt didn't retry. If it can't prove whether a post went out, it's not allowed to try again by itself.", "cut": ["It didn't retry."], "why": "The record gives the rule. It does not say what happened after this failure."}, {"where": "X", "text": "2 of the marketing tests my agents came up with needed a person to run them. They ended up as documents.\nI stopped both. Now the system refuses any test it can't run by itself.", "cut": ["I stopped both."], "why": "The record says that the tests were stopped. It does not say who stopped them."}, {"where": "LinkedIn", "text": "I build my side projects with AI agents, and they send me a lot of messages.\n\nMiniBox is the Mac app I made for working with them. A small AI on the Mac reads each message before I do and marks it: needs you, good to know, or noise.\n\nI don't trust it with everything. Open decisions and failures are never hidden.\n\nThe order matters to me too. When two agents need me, I want to see the one about to do something hard to undo first.\n\nI can read \"done\" later.", "cut": ["and they send me a lot of messages", "I don't trust it with everything."], "why": "The source says nothing about how many messages. The second passage is an opinion that I never gave."}, {"where": "LinkedIn", "text": "Imagine someone asks for an export button and comes back ten minutes later with the code for it.\n\nThe code works. I still want to ask one question before we ship it.\n\nWhat do you do with the file after you download it?\n\nSay they open it, find one number and paste it into a report. Then maybe we can put that number right in the report, and nobody has to download anything.", "cut": ["The code works."], "why": "The source never says that the code works."}, {"where": "X", "text": "My marketing system needed 4 attempts to post its first video last night.\n2 clicks timed out. 1 time the Create button was missing.\nThe 4th went out at 21:34. It's on Instagram, @flowy_bike.", "cut": ["last night"], "why": "It says “last night”. Code stops words like that, because a post can go out on another day."}, {"where": "X", "text": "My reviewer agent refused a post about my own marketing system today. The draft said \"I stopped both\" about some tests.\nThe record said the tests were stopped. It didn't say who stopped them.", "cut": ["today"], "why": "It says “today”. Code stops words like that, because a post can go out on another day."}, {"where": "LinkedIn", "text": "At Velma, I grew the engineering team from one person to seven and kept writing code with them. We built language models and a Slack bot.\n\nWhen I think about building a team today, I keep coming back to one question. Can the person closest to a problem explain when we should leave the software alone?\n\nAI makes it easy to show three versions of a feature. I'd love to hear an engineer explain why the person who asked might be better off without any of them.", "cut": [], "why": "The reviewer approved it. Then code compared it with a list of phrases that AI repeats, and stopped it."}, {"where": "LinkedIn", "text": "In 2021 I led the innovation team at Finetune. We were working with GPT-3 on education content, years before coding agents.\n\nI also co-authored a paper that year. One expert reviewed 80 questions without knowing which 40 came from AI. The other 40 were written by people.\n\nThe median score was 6 out of 7 for the human questions and 5.5 out of 7 for the AI ones.\n\nIt was one reviewer.", "cut": [], "why": "The reviewer approved this one. It stayed here because posting to LinkedIn was switched off."}, {"where": "X", "text": "My marketing system needed 4 attempts to post its first video on December 21.\n2 clicks timed out. Another attempt hit a missing Create button.\nThe 4th went out at 21:34. It's on Instagram, @flowy_bike.", "url": "https://x.com/partiu/status/2135510751338955017"}, {"where": "X", "text": "My reviewer agent refused a post about my own marketing system on December 22. The draft said \"I stopped both\" about some tests.\nThe record said the tests were stopped. It didn't say who stopped them."}, {"where": "X", "text": "Asked my Mac app to present the web page I had open in full screen. It presented the tabs.\n\nIn full screen, the tabs are a separate window, 124 points high, sitting in front of the page. My app was capturing that one. Now it reads the page.", "url": "https://x.com/partiu/status/2135692383203324362"}, {"where": "X", "text": "I control my Mac app with hand gestures on camera. Fast swipes cost about 29 cm of arm movement per item.\n\nNow it tracks my hand 1-to-1 and I steer with two fingertips. About 1.4 cm per item. My arm stays on the desk.", "cut": ["about 29 cm of arm movement per item"], "why": "The record itself was wrong. 29 cm was for a whole row of 10 items, so the draft was stopped too."}, {"where": "LinkedIn", "text": "My presentation app had a working fallback. It also left the screen silent for 29 seconds.\n\nThe app is Veto, a free, open source Mac app I build. When one Mac is offline, its full-screen presentation falls back to another model. That part worked.\n\nBut the fallback was a high-effort thinking model. It did all its thinking before the first word showed up. From the chair, it looked like the app had died.\n\nIf you have a fallback, you can try this: take the main machine offline, send a normal request and time the first word on screen.\n\nI made mine skip the thinking first and ran the same request again. First text in 5 seconds.", "cut": ["From the chair, it looked like the app had died.", "If you have a fallback, you can try this: take the main machine offline, send a normal request and time the first word on screen."], "why": "Nobody recorded the first scene. The records only say that the screen was silent. The second passage gives the reader a lesson, and my rules forbid that."}, {"where": "X", "text": "Running the Tailscale command line from the app binary can open the Tailscale window and still return 0. My Mac app read that as success.\n\nVeto now runs it with TAILSCALE_BE_CLI set, so it behaves like a command line tool.", "cut": ["My Mac app read that as success."], "why": "The record says that this could happen. It never says that it did."}, {"where": "LinkedIn", "text": "Veto is a free, open source Mac app I build. It does full-screen presentations, among other things.\n\nWhen one Mac was offline, the presentation fell back to a high-effort thinking model. The screen just stayed silent. On one request, the first text took 29 seconds to appear.\n\nI changed it to skip the thinking first, then ran the same request again. I compared one number, the time to first text.\n\nIt went from 29 seconds to 5.", "cut": ["I compared one number, the time to first text."], "why": "It announces the method before the result, like a report written by AI."}, {"where": "X", "text": "With three displays, opening Veto, my Mac app, looked like nothing happened.\n\nThe settings window was coming back on whichever display it was last left on. Now it always shows up near the pointer.", "url": "https://x.com/partiu/status/2136055872925368354"}, {"where": "LinkedIn", "text": "Veto is a free, open source Mac app I build. It does full-screen presentations, along with chat and 30-second audio briefs.\n\nWhen one Mac was offline, the presentation fell back to a high-effort thinking model. That left the screen silent.\n\nI made the fallback skip thinking before it answers. On the same request, time to first text went from 29 seconds to 5.\n\nIt's on GitHub under the MIT license: [link removed]", "cut": ["along with chat and 30-second audio briefs"], "why": "It reads like a brochure. Chat and audio have nothing to do with this story."}, {"where": "LinkedIn", "text": "Veto is a free, open source Mac app I build. It does full-screen presentations.\n\nWhen one Mac was offline, the presentation fell back to a high-effort thinking model. That left the screen silent.\n\nI made the fallback skip thinking before it answers. On the same request, time to first text went from 29 seconds to 5.\n\nVeto is on GitHub under the MIT license: [link removed]", "cut": [], "why": "The reviewer approved this one. It stayed here because posting to LinkedIn was switched off."}, {"where": "X", "text": "Trees in Flowy.bike, my bike game, had no shadows. The live shadow map only covers a few metres around the rider.\n\nShade is now computed once from the park's geometry and kept in a small texture.\n\nWhistler on desktop: 4.5 ms a frame before, 4.5 ms after.", "url": "https://x.com/partiu/status/2136463626718601350"}, {"where": "X", "text": "51 Instagram videos of Flowy.bike, views read about 24 hours after each post. The middle one got 862.\nMy marketing system compared tricks, tracks, riders and opening lines with an exact test. As of December 22, no difference is proven.", "url": "https://x.com/partiu/status/2136147070272844151"}]
+[
+ {
+  "where": "X",
+  "text": "MiniBox, my Mac app, was using 38% to 114% CPU while sitting idle.\n\nThe cause was a pulse animation that never stopped running on the idle icons.\n\nIdle is 0.1% to 1.6% now.",
+  "url": "https://x.com/partiu/status/2135465134214750472"
+ },
+ {
+  "where": "X",
+  "text": "I can control my Mac assistant with hand gestures in front of the camera.\n\nThe first version used a fast swipe. I dropped it to avoid false clicks.\n\nNow the menu follows my hand 1 to 1 and a pinch confirms.",
+  "url": "https://x.com/partiu/status/2135737865829069004"
+ },
+ {
+  "where": "X",
+  "text": "\"Make the whip bigger\" is easy to ask an agent for.\n\nGetting the bike straight again just before landing took some work.\n\nhttps://flowy.bike",
+  "url": "https://x.com/partiu/status/2136101629342753187"
+ },
+ {
+  "where": "LinkedIn",
+  "text": "In 2021 I led the innovation team at Finetune. We were working with GPT-3 on education content, years before coding agents.\n\nFor a paper that year, one expert reviewed 80 questions. 40 of them came from AI. The expert didn't know which ones.\n\nThe median score was 6 out of 7 for the human questions and 5.5 for the AI ones.\n\nIt was a single reviewer, so I wouldn't stretch the result too far. The setup is easy to copy, though.\n\nTake some work your team wrote by hand and some that came from AI. Remove the labels. Ask someone who knows the subject to score all of it, then look up which was which.",
+  "cut": [
+   "The setup is easy to copy, though.",
+   "Take some work your team wrote by hand and some that came from AI. Remove the labels. Ask someone who knows the subject to score all of it, then look up which was which."
+  ],
+  "why": "It starts to coach the reader. My rules forbid that."
+ },
+ {
+  "where": "LinkedIn",
+  "text": "If I spend an hour listening to someone explain a problem and then send an engineer a ticket, I've already decided which details matter.\n\nI might leave out the one thing the engineer would have asked about. I probably won't notice, either.\n\nI'd rather have the engineer building it hear the problem firsthand, from the person who has it.\n\nBefore you write the next ticket, put those two on a call and stay quiet. Write down every question the engineer asks that you wouldn't have thought to put in the ticket.",
+  "cut": [
+   "I probably won't notice, either."
+  ],
+  "why": "I never said this. It was written for effect."
+ },
+ {
+  "where": "X",
+  "text": "First night of my marketing agents running alone. The post attempt died because the Create button wasn't there.\nIt didn't retry. If it can't prove whether a post went out, it's not allowed to try again by itself.",
+  "cut": [
+   "It didn't retry."
+  ],
+  "why": "The record gives the rule. It does not say what happened after this failure."
+ },
+ {
+  "where": "X",
+  "text": "2 of the marketing tests my agents came up with needed a person to run them. They ended up as documents.\nI stopped both. Now the system refuses any test it can't run by itself.",
+  "cut": [
+   "I stopped both."
+  ],
+  "why": "The record says that the tests were stopped. It does not say who stopped them."
+ },
+ {
+  "where": "LinkedIn",
+  "text": "I build my side projects with AI agents, and they send me a lot of messages.\n\nMiniBox is the Mac app I made for working with them. A small AI on the Mac reads each message before I do and marks it: needs you, good to know, or noise.\n\nI don't trust it with everything. Open decisions and failures are never hidden.\n\nThe order matters to me too. When two agents need me, I want to see the one about to do something hard to undo first.\n\nI can read \"done\" later.",
+  "cut": [
+   "and they send me a lot of messages",
+   "I don't trust it with everything."
+  ],
+  "why": "The source says nothing about how many messages. The second passage is an opinion that I never gave."
+ },
+ {
+  "where": "LinkedIn",
+  "text": "Imagine someone asks for an export button and comes back ten minutes later with the code for it.\n\nThe code works. I still want to ask one question before we ship it.\n\nWhat do you do with the file after you download it?\n\nSay they open it, find one number and paste it into a report. Then maybe we can put that number right in the report, and nobody has to download anything.",
+  "cut": [
+   "The code works."
+  ],
+  "why": "The source never says that the code works."
+ },
+ {
+  "where": "X",
+  "text": "My marketing system needed 4 attempts to post its first video last night.\n2 clicks timed out. 1 time the Create button was missing.\nThe 4th went out at 21:34. It's on Instagram, @flowy_bike.",
+  "cut": [
+   "last night"
+  ],
+  "why": "It says “last night”. Code stops words like that, because a post can go out on another day."
+ },
+ {
+  "where": "X",
+  "text": "My reviewer agent refused a post about my own marketing system today. The draft said \"I stopped both\" about some tests.\nThe record said the tests were stopped. It didn't say who stopped them.",
+  "cut": [
+   "today"
+  ],
+  "why": "It says “today”. Code stops words like that, because a post can go out on another day."
+ },
+ {
+  "where": "LinkedIn",
+  "text": "At Velma, I grew the engineering team from one person to seven and kept writing code with them. We built language models and a Slack bot.\n\nWhen I think about building a team today, I keep coming back to one question. Can the person closest to a problem explain when we should leave the software alone?\n\nAI makes it easy to show three versions of a feature. I'd love to hear an engineer explain why the person who asked might be better off without any of them.",
+  "cut": [],
+  "why": "The reviewer approved it. Then code compared it with a list of phrases that AI repeats, and stopped it."
+ },
+ {
+  "where": "LinkedIn",
+  "text": "In 2021 I led the innovation team at Finetune. We were working with GPT-3 on education content, years before coding agents.\n\nI also co-authored a paper that year. One expert reviewed 80 questions without knowing which 40 came from AI. The other 40 were written by people.\n\nThe median score was 6 out of 7 for the human questions and 5.5 out of 7 for the AI ones.\n\nIt was one reviewer.",
+  "cut": [],
+  "why": "The reviewer approved this one. It stayed here because posting to LinkedIn was switched off.",
+  "held": true
+ },
+ {
+  "where": "X",
+  "text": "My marketing system needed 4 attempts to post its first video on December 21.\n2 clicks timed out. Another attempt hit a missing Create button.\nThe 4th went out at 21:34. It's on Instagram, @flowy_bike.",
+  "url": "https://x.com/partiu/status/2135510751338955017"
+ },
+ {
+  "where": "X",
+  "text": "My reviewer agent refused a post about my own marketing system on December 22. The draft said \"I stopped both\" about some tests.\nThe record said the tests were stopped. It didn't say who stopped them."
+ },
+ {
+  "where": "X",
+  "text": "Asked my Mac app to present the web page I had open in full screen. It presented the tabs.\n\nIn full screen, the tabs are a separate window, 124 points high, sitting in front of the page. My app was capturing that one. Now it reads the page.",
+  "url": "https://x.com/partiu/status/2135692383203324362"
+ },
+ {
+  "where": "X",
+  "text": "I control my Mac app with hand gestures on camera. Fast swipes cost about 29 cm of arm movement per item.\n\nNow it tracks my hand 1-to-1 and I steer with two fingertips. About 1.4 cm per item. My arm stays on the desk.",
+  "cut": [
+   "about 29 cm of arm movement per item"
+  ],
+  "why": "The record itself was wrong. 29 cm was for a whole row of 10 items, so the draft was stopped too."
+ },
+ {
+  "where": "LinkedIn",
+  "text": "My presentation app had a working fallback. It also left the screen silent for 29 seconds.\n\nThe app is Veto, a free, open source Mac app I build. When one Mac is offline, its full-screen presentation falls back to another model. That part worked.\n\nBut the fallback was a high-effort thinking model. It did all its thinking before the first word showed up. From the chair, it looked like the app had died.\n\nIf you have a fallback, you can try this: take the main machine offline, send a normal request and time the first word on screen.\n\nI made mine skip the thinking first and ran the same request again. First text in 5 seconds.",
+  "cut": [
+   "From the chair, it looked like the app had died.",
+   "If you have a fallback, you can try this: take the main machine offline, send a normal request and time the first word on screen."
+  ],
+  "why": "Nobody recorded the first scene. The records only say that the screen was silent. The second passage gives the reader a lesson, and my rules forbid that."
+ },
+ {
+  "where": "X",
+  "text": "Running the Tailscale command line from the app binary can open the Tailscale window and still return 0. My Mac app read that as success.\n\nVeto now runs it with TAILSCALE_BE_CLI set, so it behaves like a command line tool.",
+  "cut": [
+   "My Mac app read that as success."
+  ],
+  "why": "The record says that this could happen. It never says that it did."
+ },
+ {
+  "where": "LinkedIn",
+  "text": "Veto is a free, open source Mac app I build. It does full-screen presentations, among other things.\n\nWhen one Mac was offline, the presentation fell back to a high-effort thinking model. The screen just stayed silent. On one request, the first text took 29 seconds to appear.\n\nI changed it to skip the thinking first, then ran the same request again. I compared one number, the time to first text.\n\nIt went from 29 seconds to 5.",
+  "cut": [
+   "I compared one number, the time to first text."
+  ],
+  "why": "It announces the method before the result, like a report written by AI."
+ },
+ {
+  "where": "X",
+  "text": "With three displays, opening Veto, my Mac app, looked like nothing happened.\n\nThe settings window was coming back on whichever display it was last left on. Now it always shows up near the pointer.",
+  "url": "https://x.com/partiu/status/2136055872925368354"
+ },
+ {
+  "where": "LinkedIn",
+  "text": "Veto is a free, open source Mac app I build. It does full-screen presentations, along with chat and 30-second audio briefs.\n\nWhen one Mac was offline, the presentation fell back to a high-effort thinking model. That left the screen silent.\n\nI made the fallback skip thinking before it answers. On the same request, time to first text went from 29 seconds to 5.\n\nIt's on GitHub under the MIT license: [link removed]",
+  "cut": [
+   "along with chat and 30-second audio briefs"
+  ],
+  "why": "It reads like a brochure. Chat and audio have nothing to do with this story."
+ },
+ {
+  "where": "LinkedIn",
+  "text": "Veto is a free, open source Mac app I build. It does full-screen presentations.\n\nWhen one Mac was offline, the presentation fell back to a high-effort thinking model. That left the screen silent.\n\nI made the fallback skip thinking before it answers. On the same request, time to first text went from 29 seconds to 5.\n\nVeto is on GitHub under the MIT license: [link removed]",
+  "cut": [],
+  "why": "The reviewer approved this one. It stayed here because posting to LinkedIn was switched off.",
+  "held": true
+ },
+ {
+  "where": "X",
+  "text": "Trees in Flowy.bike, my bike game, had no shadows. The live shadow map only covers a few metres around the rider.\n\nShade is now computed once from the park's geometry and kept in a small texture.\n\nWhistler on desktop: 4.5 ms a frame before, 4.5 ms after.",
+  "url": "https://x.com/partiu/status/2136463626718601350"
+ },
+ {
+  "where": "X",
+  "text": "51 Instagram videos of Flowy.bike, views read about 24 hours after each post. The middle one got 862.\nMy marketing system compared tricks, tracks, riders and opening lines with an exact test. As of December 22, no difference is proven.",
+  "url": "https://x.com/partiu/status/2136147070272844151"
+ }
+]

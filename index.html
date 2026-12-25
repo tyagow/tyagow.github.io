@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tyagow.github.io/">
 <meta property="og:title" content="Tiago Almeida">
-<meta property="og:description" content="I lead engineering teams, and I have built with language models since GPT-3.">
+<meta property="og:description" content="In 2021 my team had GPT-3 writing exam questions, 20 months before ChatGPT.">
 <meta property="og:image" content="https://tyagow.github.io/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -18,21 +18,21 @@
 <link rel="icon" href="tiago.webp" type="image/webp">
 <link rel="preload" href="mona-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<noscript><style>nav { position: absolute; } video { display: none; } .dive, .stage { height: auto; } .stage { position: relative; min-height: 100vh; padding: 30vh var(--edge) 60px; } .line { position: relative; inset: auto; margin-top: 1em; } .line:not(.name) { visibility: visible; font-size: clamp(24px, 2.6vw, 40px); } .quiz { display: none; }</style></noscript>
 </head>
 <body>
+
+<nav aria-label="Page">
+  <a href="#research">Research</a>
+  <a href="#method">Method</a>
+  <a href="#work">Work</a>
+  <a href="#career">Career</a>
+</nav>
 
 <header class="dive" id="top">
   <div class="stage">
     <canvas aria-hidden="true"></canvas>
-    <nav aria-label="Page">
-      <a href="#research">Research</a>
-      <a href="#work">Work</a>
-      <a href="#method">Method</a>
-      <a href="#career">Career</a>
-    </nav>
-    <div class="line name"><h1>Tiago Almeida</h1><p>I lead engineering teams, and I have built with language models since <span class="one">GPT-3</span>.</p></div>
-    <p class="line">In 2021 my team had <span class="one">GPT-3</span> writing exam questions. ChatGPT came 20 months later.</p>
-    <p class="line">That work became two US patents and two papers.</p>
+    <div class="line name"><h1>Tiago Almeida</h1><p>In 2021 my team had <span class="one">GPT-3</span> writing exam questions, 20 months before ChatGPT. My team’s work became two US patents and two papers. Today I am a VP of Technology, and I lead the change to working with AI agents.</p></div>
     <p class="line">I have built three engineering teams. People from one came to work with me again in the next.</p>
     <p class="line">Now I also lead AI agents. They built the games, the Mac apps and the systems below, and this trip into a phone chip.</p>
   </div>
@@ -41,7 +41,26 @@
 <main>
 
 <section class="research wrap" id="research">
-  <h2>Language models, 20 months before ChatGPT</h2>
+  <h2>What my team built with language models in 2021</h2>
+  <div class="race">
+    <p class="lead">Catalog reads a textbook and says which school standard each section teaches. We gave the same biology book to Catalog and to an experienced science teacher.</p>
+    <dl>
+      <div><dt>The teacher <b>520 minutes</b></dt><dd><i style="width:100%"></i></dd></div>
+      <div><dt>Catalog <b>about 2 minutes</b></dt><dd><i style="width:.385%"></i></dd></div>
+    </dl>
+    <p class="note">The right standard was in Catalog’s first three suggestions <b>77%</b> of the time. For the teacher it was <b>70%</b>.</p>
+  </div>
+  <div class="gen">
+    <figure>
+      <picture><source media="(max-width: 700px)" srcset="generate-m.webp" width="840" height="740"><img src="generate.webp" width="1270" height="1038" loading="lazy" alt="The Generate screen: a nursing question written by the model, eight possible answers to choose from, and quality metrics beside it"></picture>
+      <figcaption>Generate on 11 March 2021. ChatGPT opened on 30 November 2022.</figcaption>
+    </figure>
+    <div class="say">
+      <p>At Finetune I led the innovation team that built Catalog and Generate. In Generate, the model writes an exam question, and a person picks the right answer and three wrong ones, then edits.</p>
+      <p>An expert made 50 nursing questions with it, at 2.7 minutes each. By hand, the estimate was 20 to 30 minutes.</p>
+      <p>The same expert reviewed 80 questions without knowing which 40 came from the AI. Median score: 6 of 7 for the human ones, 5.5 for ours.</p>
+    </div>
+  </div>
   <div class="quiz">
     <p class="lead">Our model wrote this question in 2021, with the four answers. What do you say?</p>
     <p class="ask" id="ask">An 80-year-old female falls out of her wheelchair and on to the floor in the clinic waiting area. She is on oxygen and has an indwelling catheter. The nurse begins to set up equipment and ask questions to assess the client’s complaints. When assessing this client, the nurse is primarily concerned with:</p>
@@ -53,25 +72,6 @@
     </div>
     <p class="reply" aria-live="polite"></p>
   </div>
-  <div class="gen">
-    <figure>
-      <picture><source media="(max-width: 700px)" srcset="generate-m.webp" width="840" height="740"><img src="generate.webp" width="1270" height="1038" loading="lazy" alt="The Generate screen: a nursing question written by the model, eight possible answers to choose from, and quality metrics beside it"></picture>
-      <figcaption>Generate on 11 March 2021. ChatGPT opened on 30 November 2022.</figcaption>
-    </figure>
-    <div class="say">
-      <p>At Finetune I led the innovation team. We built Generate: the model writes an exam question, and a person picks the right answer and three wrong ones, then edits.</p>
-      <p>An expert made 50 nursing questions with it, at 2.7 minutes each. By hand, the estimate was 20 to 30 minutes.</p>
-      <p>The same expert reviewed 80 questions without knowing which 40 came from the AI. Median score: 6 of 7 for the human ones, 5.5 for ours.</p>
-    </div>
-  </div>
-  <div class="race">
-    <p class="lead">Then we built Catalog, which reads a textbook and says which school standard each section teaches. We gave the same biology book to Catalog and to an experienced science teacher.</p>
-    <dl>
-      <div><dt>The teacher <b>520 minutes</b></dt><dd><i style="width:100%"></i></dd></div>
-      <div><dt>Catalog <b>about 2 minutes</b></dt><dd><i style="width:.385%"></i></dd></div>
-    </dl>
-    <p class="note">The right standard was in Catalog’s first three suggestions 77% of the time. For the teacher it was 70%.</p>
-  </div>
 </section>
 
 <section class="docs">
@@ -80,17 +80,35 @@
     <ul>
       <li><a href="https://patents.google.com/patent/US12277870B2/en">
         <span class="page"><img src="doc-patent-1.webp" width="900" height="1165" loading="lazy" alt="First page of patent US 12,277,870 B2"><i style="left:32.3%;top:26.1%;width:13.4%;height:1.4%"></i></span>
-        <strong>US 12,277,870</strong><span>April 2025. How to group sample questions so that a language model writes good new ones.</span></a></li>
+        <strong>How to group sample questions so that a language model writes good new ones</strong><span>US 12,277,870, April 2025.</span></a></li>
       <li><a href="https://patents.google.com/patent/US12688368B2/en">
         <span class="page"><img src="doc-patent-2.webp" width="900" height="1160" loading="lazy" alt="First page of patent US 12,688,368 B2"><i style="left:32.3%;top:23.5%;width:13.4%;height:1.4%"></i></span>
-        <strong>US 12,688,368</strong><span>July 2026. How to match any content to a set of standards by its meaning, with <span class="one">GPT-3</span> named in the text.</span></a></li>
+        <strong>How to match any content to a set of standards by its meaning</strong><span>US 12,688,368, July 2026. <span class="one">GPT-3</span> is named in the text.</span></a></li>
       <li><a href="https://educationaldatamining.org/EDM2021/virtual/static/pdf/EDM21_paper_271.pdf">
         <span class="page"><img src="doc-paper-1.webp" width="900" height="1165" loading="lazy" alt="First page of the paper Generate"><i style="left:64.3%;top:10.9%;width:13.1%;height:1.8%"></i></span>
-        <strong>Generate</strong><span>Educational Data Mining, 2021. With Saad Khan and Jesse Hamer.</span></a></li>
+        <strong>Generate: a model writes the exam question, a person decides</strong><span>Educational Data Mining, 2021. With Saad Khan and Jesse Hamer.</span></a></li>
       <li><a href="https://educationaldatamining.org/EDM2021/virtual/static/pdf/EDM21_paper_274.pdf">
         <span class="page"><img src="doc-paper-2.webp" width="900" height="1165" loading="lazy" alt="First page of the paper Catalog"><i style="left:74.8%;top:10.9%;width:13.1%;height:1.8%"></i></span>
-        <strong>Catalog</strong><span>Educational Data Mining, 2021. With Saad Khan, Joshua Rosaler and Jesse Hamer.</span></a></li>
+        <strong>Catalog: a model matches a textbook to school standards</strong><span>Educational Data Mining, 2021. With Saad Khan, Joshua Rosaler and Jesse Hamer.</span></a></li>
     </ul>
+  </div>
+</section>
+
+<section class="method" id="method">
+  <div class="wrap">
+    <h2>How I get work I can trust from AI agents</h2>
+    <p class="lead">One agent writes, and another one reads with the records open. On 22 December the writer made 25 drafts of posts about my projects. The checks stopped 14. Two more passed, but posting to LinkedIn was switched off. These are all 25.<noscript> <a href="drafts.json">Read them here.</a></noscript></p>
+    <div class="desk" hidden>
+      <div class="sheet" tabindex="-1"><p class="where"></p><div class="text"></div></div>
+      <div class="why" aria-live="polite"><p class="verdict"></p><p class="reason"></p><button type="button" class="next">Next draft</button></div>
+    </div>
+    <ol class="pile" aria-label="The 25 drafts" hidden></ol>
+    <p class="key" hidden><span><i class="off"></i>Stopped, 14</span><span><i class="held"></i>Held, 2</span><span><i></i>Approved, 9</span></p>
+    <dl>
+      <div><dt>Agents also look for what nobody asked about.</dt><dd>In one week 176 people opened the shop in Flowy.bike, my bike game, and nobody bought. An agent found out why: the buy button was hidden behind a timer.</dd></div>
+      <div><dt>Results are read by code, never by a model.</dt><dd>One test needed 1,000 laps in Flowy.bike and got 488. The system wrote “lost” and moved on.</dd></div>
+      <div><dt>The limits are in the machine, not in the prompt.</dt><dd>My agent that only reads runs where macOS blocks writing. A bad instruction hidden in a text cannot change a file.</dd></div>
+    </dl>
   </div>
 </section>
 
@@ -102,6 +120,78 @@
       <p>The agents write the code. I decide what gets built and what gets thrown away.</p>
     </div>
   </div>
+
+  <article class="veto">
+    <div class="wrap">
+      <div>
+        <h3>Veto</h3>
+        <p>A Mac app that takes a long AI answer and shows first what needs a decision from you. If a line has a number that the text never says, code removes the line. It is open source.</p>
+        <p class="links"><a href="https://tyagow.github.io/veto/">See how it works</a><a href="https://github.com/tyagow/veto">Read the code</a></p>
+      </div>
+      <picture><source media="(max-width: 700px)" srcset="first-m.webp" width="1330" height="755"><img src="first.webp" width="1600" height="1040" loading="lazy" alt="Veto: a long AI answer became one sentence, three facts, the decision to make and a reply ready to send"></picture>
+    </div>
+  </article>
+
+  <article class="mission">
+    <div class="wrap two">
+      <h3>Mission Control</h3>
+      <div><p>The system that keeps my projects and my house in order. A model runs on my own Mac at no cost for each call, an assistant answers on Telegram all day, and any AI I use can read and write in it.</p></div>
+    </div>
+    <div class="wrap pair">
+      <video muted loop playsinline preload="none" width="1600" height="1000" data-cover="mission.jpg" data-src="mission.mp4" data-phone="mission-m.mp4" data-poster="mission-m.jpg" aria-label="A person asks an AI for three changes, and the project board changes by itself"></video><noscript><img src="mission.jpg" alt="A person asks an AI for three changes, and the project board changes by itself"></noscript>
+      <img src="mission-phone.webp" width="800" height="1600" loading="lazy" alt="The assistant on the phone: it did three things and asks for one decision with four buttons">
+    </div>
+    <p class="wrap small">Recreated with made-up projects. Mine stay private.</p>
+  </article>
+
+  <div class="rest wrap">
+    <article><h3>Growth OS</h3><p>Agents that run the marketing of my apps. They choose a test and give it a deadline. Code reads the result and writes down if it won or lost. Then they choose the next one.</p></article>
+    <article><h3>MiniBox</h3><p>Many agents work for me at the same time, and they have questions. MiniBox puts the questions in a queue on my Mac, and I answer each with one key.</p></article>
+    <article><h3>Physics Frontier</h3><p>A lab where agents from two AI companies work on open problems in mathematical physics, and each one has to survive the checks of the other.</p></article>
+  </div>
+
+  <article class="wide">
+    <div class="screen" id="see" data-app="ver-por-dentro/topicos/bateria-de-litio/?embed=1">
+      <video muted loop playsinline preload="none" data-cover="battery.jpg" data-src="battery.mp4" aria-label="From an electric bike into its battery, down to the lithium moving between the grains"></video><noscript><img src="battery.jpg" alt="From an electric bike into its battery, down to the lithium moving between the grains"></noscript>
+      <a class="go" href="ver-por-dentro/topicos/bateria-de-litio/">Fly into it</a>
+    </div>
+    <div class="wrap two">
+      <h3>Ver por Dentro</h3>
+      <div><p>The name means “see inside”. You ask how a thing works, and the agents turn the answer into a simulation you can fly into, from the thing in your hand down to its atoms. The chip at the top of this page is one. This is the battery of an electric bike.</p>
+      <p>In the disc brake, the first version missed a real descent by 58 °C. Now it misses by 17 °C.</p></div>
+    </div>
+    <ul class="stills wrap">
+      <li><a href="ver-por-dentro/topicos/chip-por-dentro/" data-see="ver-por-dentro/topicos/chip-por-dentro/?embed=1"><img src="chip-por-dentro.webp" width="1200" height="900" loading="lazy" alt=""><span>A chip switching</span></a></li>
+      <li><a href="ver-por-dentro/topicos/musculo-por-dentro/" data-see="ver-por-dentro/topicos/musculo-por-dentro/?embed=1"><img src="musculo-por-dentro.webp" width="1200" height="900" loading="lazy" alt=""><span>A muscle pulling</span></a></li>
+      <li><a href="ver-por-dentro/topicos/freio-a-disco/" data-see="ver-por-dentro/topicos/freio-a-disco/?embed=1"><img src="freio-a-disco.webp" width="1200" height="900" loading="lazy" alt=""><span>A brake getting hot</span></a></li>
+      <li><a href="ver-por-dentro/topicos/pipoca/" data-see="ver-por-dentro/topicos/pipoca/?embed=1"><img src="pipoca.webp" width="1200" height="900" loading="lazy" alt=""><span>Popcorn popping</span></a></li>
+    </ul>
+    <p class="wrap links"><a href="ver-por-dentro/">See all five</a><a href="ver-por-dentro/credits/">Credits of the 3D models</a></p>
+  </article>
+
+  <article class="wide">
+    <div class="screen" data-app="https://flowy.bike/jogo/?lang=en">
+      <video muted loop playsinline preload="none" data-cover="flowy.jpg" data-src="flowy.mp4" aria-label="Riders jumping on the tracks of Flowy.bike"></video><noscript><img src="flowy.jpg" alt="Riders jumping on the tracks of Flowy.bike"></noscript>
+      <a class="go" href="https://flowy.bike">Ride it here</a>
+    </div>
+    <div class="wrap two">
+      <h3>Flowy.bike</h3>
+      <div><p>A 3D dirt jump game that opens in the phone browser. People started 12,564 laps in the first three weeks of December. You can send a friend your best run, and they move the camera around it.</p>
+      <p class="links"><a href="https://www.mtb-news.de/news/flowy-bike-dirtjump-spiel/">Read about it on MTB-News</a></p></div>
+    </div>
+    <div class="leap night">
+      <picture><source media="(max-width: 900px)" srcset="night-m.webp" width="1000" height="1250"><img src="night.webp" width="2400" height="1500" loading="lazy" alt="Tiago in the air at night on a blue bike, one foot off the pedal, looking ahead past his own hand"></picture>
+      <div class="wrap">
+        <h3>That rider is me</h3>
+        <p>The one with the long hair, on my own bike.</p>
+      </div>
+    </div>
+    <div class="wrap rider">
+      <p>I sent the agents this photo of my unturndown. Now my rider does the same trick in the game.</p>
+      <img src="sky.webp" width="602" height="752" loading="lazy" alt="Tiago in the air on a blue bike, one hand off the bar and his foot behind the seat">
+      <video muted loop playsinline preload="none" width="960" height="1280" data-cover="rider-game.jpg" data-src="rider-game.mp4" aria-label="His rider in Flowy.bike doing the same trick, with the rain stopped in the air while the camera goes around him"></video><noscript><img src="rider-game.jpg" alt="His rider in Flowy.bike doing the same trick, with the rain stopped in the air while the camera goes around him"></noscript>
+    </div>
+  </article>
 
   <article class="years">
     <div class="wipe">
@@ -141,7 +231,7 @@
         <div class="wrap"><b>2011</b><p>A classmate and I made a game at university, in Java. This is our code.</p></div>
       </div>
       <div class="year new">
-        <video muted loop playsinline preload="none" poster="survivor.jpg" data-src="survivor.mp4" data-phone="survivor-m.mp4" data-poster="survivor-m.jpg" aria-label="The same game today in 3D: the soldier defends the base at night, seen from above, from behind and through his own eyes"></video>
+        <video muted loop playsinline preload="none" data-cover="survivor.jpg" data-src="survivor.mp4" data-phone="survivor-m.mp4" data-poster="survivor-m.jpg" aria-label="The same game today in 3D: the soldier defends the base at night, seen from above, from behind and through his own eyes"></video><noscript><img src="survivor.jpg" alt="The same game today in 3D: the soldier defends the base at night, seen from above, from behind and through his own eyes"></noscript>
         <div class="wrap"><b>2026</b><p>On 25 December I gave that code to my agents. This is the same day.</p></div>
       </div>
     </div>
@@ -161,63 +251,9 @@
     </div>
   </article>
 
-  <article class="wide">
-    <div class="screen" data-app="https://flowy.bike/jogo/?lang=en">
-      <video muted loop playsinline preload="none" poster="flowy.jpg" data-src="flowy.mp4" aria-label="Riders jumping on the tracks of Flowy.bike"></video>
-      <a class="go" href="https://flowy.bike">Ride it here</a>
-    </div>
-    <div class="wrap two">
-      <h3>Flowy.bike</h3>
-      <div><p>A 3D dirt jump game that opens in the phone browser. People started 12,564 laps in the first three weeks of December. You can send a friend your best run, and they move the camera around it.</p>
-      <p class="links"><a href="https://www.mtb-news.de/news/flowy-bike-dirtjump-spiel/">Read about it on MTB-News</a></p></div>
-    </div>
-    <div class="leap night">
-      <picture><source media="(max-width: 900px)" srcset="night-m.webp" width="1000" height="1250"><img src="night.webp" width="2400" height="1500" loading="lazy" alt="Tiago in the air at night on a blue bike, one foot off the pedal, looking ahead past his own hand"></picture>
-      <div class="wrap">
-        <h3>That rider is me</h3>
-        <p>The rider with the long hair in the game is me, on my own bike.</p>
-      </div>
-    </div>
-    <div class="wrap rider">
-      <p>I sent the agents this photo of my unturndown. Now my rider does the same trick in the game.</p>
-      <img src="sky.webp" width="602" height="752" loading="lazy" alt="Tiago in the air on a blue bike, one hand off the bar and his foot behind the seat">
-      <video muted loop playsinline preload="none" width="960" height="1280" poster="rider-game.jpg" data-src="rider-game.mp4" aria-label="His rider in Flowy.bike doing the same trick, with the rain stopped in the air while the camera goes around him"></video>
-    </div>
-  </article>
-
-  <article class="wide">
-    <div class="screen" id="see" data-app="ver-por-dentro/topicos/bateria-de-litio/?embed=1">
-      <video muted loop playsinline preload="none" poster="battery.jpg" data-src="battery.mp4" aria-label="From an electric bike into its battery, down to the lithium moving between the grains"></video>
-      <a class="go" href="ver-por-dentro/topicos/bateria-de-litio/">Fly into it</a>
-    </div>
-    <div class="wrap two">
-      <h3>Ver por Dentro</h3>
-      <div><p>The name means “see inside”. You ask how a thing works, and the agents turn the answer into a simulation you can fly into, from the thing in your hand down to its atoms. The chip at the top of this page is one. This is the battery of an electric bike.</p>
-      <p>In the disc brake, the first version missed a real descent by 58 °C. Now it misses by 17 °C.</p></div>
-    </div>
-    <ul class="stills wrap">
-      <li><a href="ver-por-dentro/topicos/chip-por-dentro/" data-see="ver-por-dentro/topicos/chip-por-dentro/?embed=1"><img src="chip-por-dentro.webp" width="1200" height="900" loading="lazy" alt=""><span>A chip switching</span></a></li>
-      <li><a href="ver-por-dentro/topicos/musculo-por-dentro/" data-see="ver-por-dentro/topicos/musculo-por-dentro/?embed=1"><img src="musculo-por-dentro.webp" width="1200" height="900" loading="lazy" alt=""><span>A muscle pulling</span></a></li>
-      <li><a href="ver-por-dentro/topicos/freio-a-disco/" data-see="ver-por-dentro/topicos/freio-a-disco/?embed=1"><img src="freio-a-disco.webp" width="1200" height="900" loading="lazy" alt=""><span>A brake getting hot</span></a></li>
-      <li><a href="ver-por-dentro/topicos/pipoca/" data-see="ver-por-dentro/topicos/pipoca/?embed=1"><img src="pipoca.webp" width="1200" height="900" loading="lazy" alt=""><span>Popcorn popping</span></a></li>
-    </ul>
-    <p class="wrap links"><a href="ver-por-dentro/">See all five</a><a href="ver-por-dentro/credits/">Credits of the 3D models</a></p>
-  </article>
-
-  <article class="veto">
-    <div class="wrap">
-      <div>
-        <h3>Veto</h3>
-        <p>A Mac app that takes a long AI answer and shows first what needs a decision from you. If a line has a number that the text never says, code removes the line. It is open source.</p>
-        <p class="links"><a href="https://tyagow.github.io/veto/">See how it works</a><a href="https://github.com/tyagow/veto">Read the code</a></p>
-      </div>
-      <img src="first.webp" width="1600" height="1040" loading="lazy" alt="Veto: a long AI answer became one sentence, three facts, the decision to make and a reply ready to send">
-    </div>
-  </article>
-
   <article class="wide shelf">
     <div class="screen" data-app="https://shelf-rivals.vercel.app/">
-      <video muted loop playsinline preload="none" poster="shelf.jpg" data-src="shelf.mp4" aria-label="Small fighters throwing things between the shelves of a room"></video>
+      <video muted loop playsinline preload="none" data-cover="shelf.jpg" data-src="shelf.mp4" aria-label="Small fighters throwing things between the shelves of a room"></video><noscript><img src="shelf.jpg" alt="Small fighters throwing things between the shelves of a room"></noscript>
       <a class="go" href="https://shelf-rivals.vercel.app">Fight here</a>
     </div>
     <div class="wrap two">
@@ -225,42 +261,6 @@
       <div><p>A fighting game for the phone, set on the shelves of a room. One against one, or two against two.</p></div>
     </div>
   </article>
-
-  <article class="mission">
-    <div class="wrap two">
-      <h3>Mission Control</h3>
-      <div><p>The system that keeps my projects and my house in order. A model runs on my own Mac at no cost for each call, an assistant answers on Telegram all day, and any AI I use can read and write in it.</p></div>
-    </div>
-    <div class="wrap pair">
-      <video muted loop playsinline preload="none" width="1600" height="1000" poster="mission.jpg" data-src="mission.mp4" aria-label="A person asks an AI for three changes, and the project board changes by itself"></video>
-      <img src="mission-phone.webp" width="800" height="1600" loading="lazy" alt="The assistant on the phone: it did three things and asks for one decision with four buttons">
-    </div>
-    <p class="wrap small">Recreated with made-up projects. Mine stay private.</p>
-  </article>
-
-  <div class="rest wrap">
-    <article><h3>Growth OS</h3><p>Agents that run the marketing of my apps. They choose a test, give it a deadline, read the result and write down if it won or lost. Then they choose the next one.</p></article>
-    <article><h3>MiniBox</h3><p>Many agents work for me at the same time, and they have questions. MiniBox puts the questions in a queue on my Mac, and I answer each with one key.</p></article>
-    <article><h3>Physics Frontier</h3><p>A lab where agents from two AI companies work on open problems in mathematical physics, and each one has to survive the checks of the other.</p></article>
-  </div>
-</section>
-
-<section class="method" id="method">
-  <div class="wrap">
-    <h2>How I get work I can trust from AI agents</h2>
-    <p class="lead">One agent writes, and another one reads with the records open. On 22 December the writer made 25 drafts of posts about my projects. 16 of them never went out. These are all 25.</p>
-    <div class="desk" hidden>
-      <div class="sheet" tabindex="-1"><p class="where"></p><div class="text"></div></div>
-      <div class="why" aria-live="polite"><p class="verdict"></p><p class="reason"></p><button type="button" class="next">Next draft</button></div>
-    </div>
-    <ol class="pile" aria-label="The 25 drafts" hidden></ol>
-    <p class="key" hidden><span><i class="off"></i>Stopped, 16</span><span><i></i>Approved, 9</span></p>
-    <dl>
-      <div><dt>Agents also look for what nobody asked about.</dt><dd>In one week 176 people opened the shop in my game and nobody bought. An agent found out why: the buy button was hidden behind a timer.</dd></div>
-      <div><dt>Results are read by code, never by a model.</dt><dd>One test needed 1,000 laps in the game and got 488. The system wrote “lost” and moved on.</dd></div>
-      <div><dt>The limits are in the machine, not in the prompt.</dt><dd>My agent that only reads runs where macOS blocks writing. A bad instruction hidden in a text cannot change a file.</dd></div>
-    </dl>
-  </div>
 </section>
 
 <section class="career wrap" id="career">
@@ -270,10 +270,10 @@
   </div>
   <ol>
     <li><span>2025 to today</span><div><h3>VP of Technology</h3><p>My third team. I hire the engineers, help them grow and lead the change to working with AI agents.</p></div></li>
-    <li><span>2023 to 2024</span><div><h3>Head of Engineering, Velma</h3><p>The team went from 1 engineer to 7. We built language models and a Slack bot, and I kept writing code with them.</p></div></li>
+    <li><span>2023 to 2024</span><div><h3>Head of Engineering, Velma: from 1 engineer to 7</h3><p>We built language models and a Slack bot, and I kept writing code with them.</p></div></li>
     <li><span>2018 to 2023</span><div><h3>Engineer, then innovation lead, Finetune</h3><p>I joined as an engineer and went on to lead the innovation team that built Generate and Catalog.</p></div></li>
     <li><span>2016 to 2018</span><div><h3>Web developer, ComprasParaguai</h3><p>My first job in software, and already remote. I built the search that completes your words, over an index of more than two million entries.</p></div></li>
-    <li><span>2011</span><div><h3>First AI project</h3><p>A spaceship that finds its own path, written in Java <a href="https://github.com/tyagow/Nave">for the AI class at university</a>.</p></div></li>
+    <li><span>2011</span><div><h3>First AI project</h3><p>A game where the enemy ships follow a list of points, written in Java <a href="https://github.com/tyagow/Nave">for the AI class at university</a>.</p></div></li>
   </ol>
 </section>
 
@@ -295,9 +295,9 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, phone = mat
 /* The dive: the scroll moves through the frames of the simulation. */
 {
   const dive = document.querySelector('.dive'), canvas = dive.querySelector('canvas'), ctx = canvas.getContext('2d'), lines = [...dive.querySelectorAll('.line')];
-  const dir = phone ? 'dive/m/' : 'dive/d/', count = phone ? 105 : 126, frames = Array(count), start = Math.round(count * .1);
+  const dir = phone ? 'dive/m/' : 'dive/d/', every = phone ? 2 : 1, count = phone ? 53 : 126, frames = Array(count), start = Math.round(count * .1);
   let shown = 0, drawn = -1, intro = calm ? 1 : 0, ready = false;
-  const load = (i) => new Promise((done) => { if (frames[i]) return done(); const im = new Image(); im.decoding = 'async'; im.src = dir + String(i).padStart(3, '0') + '.webp'; im.decode().then(() => { frames[i] = im; drawn = -1; }, () => {}).finally(done); });
+  const load = (i) => new Promise((done) => { if (frames[i]) return done(); const im = new Image(); im.decoding = 'async'; im.src = dir + String(i * every).padStart(3, '0') + '.webp'; im.decode().then(() => { frames[i] = im; drawn = -1; }, () => {}).finally(done); });
   const near = (i) => { for (let d = 0; d < count; d += 1) { if (frames[i - d]) return frames[i - d]; if (frames[i + d]) return frames[i + d]; } };
   const size = () => { const d = Math.min(devicePixelRatio || 1, 2); canvas.width = canvas.clientWidth * d; canvas.height = canvas.clientHeight * d; drawn = -1; };
   const paint = (im, alpha) => { const k = Math.max(canvas.width / im.width, canvas.height / im.height), w = im.width * k, h = im.height * k; ctx.globalAlpha = alpha; ctx.drawImage(im, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h); };
@@ -316,16 +316,25 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, phone = mat
   addEventListener('resize', size); size(); tick();
   (async () => {
     await Promise.all(Array.from({ length: start + 1 }, (_, i) => load(i))); ready = true;
+    if (!scrollY) await new Promise((go) => addEventListener('scroll', go, { once: true })); // the other frames come only for who goes on
     for (const step of [8, 4, 2, 1]) { const list = []; for (let i = 0; i < count; i += step) if (!frames[i]) list.push(i); await Promise.all(Array.from({ length: 6 }, async () => { while (list.length) await load(list.shift()); })); }
   })();
 }
 
-/* Films play only while they are on the screen. */
+/* The menu comes back when the reader scrolls up. */
+{
+  const nav = document.querySelector('nav'), dive = document.querySelector('.dive'); let last = scrollY;
+  const move = () => { const below = scrollY > dive.offsetHeight - 70; nav.classList.toggle('bar', below); nav.classList.toggle('away', below && scrollY >= last && !nav.matches(':focus-within')); last = scrollY; };
+  addEventListener('scroll', move, { passive: true }); nav.addEventListener('focusin', move); move();
+}
+
+/* Films play only while they are on the screen, and their covers load when they are near. */
+const cover = new IntersectionObserver((list) => list.forEach(({ target: v, isIntersecting }) => { if (isIntersecting) { v.poster = phone && v.dataset.poster || v.dataset.cover; cover.unobserve(v); } }), { rootMargin: '1200px' });
 const seen = new IntersectionObserver((list) => list.forEach(({ target: v, isIntersecting }) => {
   if (isIntersecting && !v.src) v.src = phone && v.dataset.phone || v.dataset.src;
   if (isIntersecting && !calm) v.play().catch(() => {}); else v.pause();
 }), { rootMargin: '10%' });
-document.querySelectorAll('video[data-src]').forEach((v) => { seen.observe(v); if (calm) v.controls = true; });
+document.querySelectorAll('video[data-src]').forEach((v) => { cover.observe(v); seen.observe(v); if (calm) v.controls = true; });
 
 /* The question that the model wrote in 2021. */
 {
@@ -335,36 +344,36 @@ document.querySelectorAll('video[data-src]').forEach((v) => { seen.observe(v); i
     if (quiz.classList.contains('done')) return;
     quiz.classList.add('done'); all.forEach((o) => { o.ariaDisabled = 'true'; if ('right' in o.dataset) o.classList.add('right'); });
     if (!right) b.classList.add('wrong');
-    reply.textContent = (right ? 'Yes, that is the answer in our paper.' : 'The answer in our paper is breathing.') + ' We printed this question there in June 2021. ChatGPT opened 17 months later.';
+    reply.textContent = (right ? 'Yes, that is the answer in our paper.' : 'The answer in our paper is breathing.') + ' We printed this question there in June 2021.';
   }));
 }
 /* 2011 becomes 2026 as the page moves. */
 if (!calm) {
-  const wipe = document.querySelector('.wipe'), film = wipe.querySelector('video');
-  if (phone) film.poster = film.dataset.poster;
+  const wipe = document.querySelector('.wipe');
   const move = () => { const r = wipe.getBoundingClientRect(), p = (-r.top / (r.height - innerHeight) - .12) / .62; const q = Math.min(1, Math.max(0, p)); wipe.style.setProperty('--p', q.toFixed(4)); wipe.classList.toggle('moving', q > .02 && q < .98); };
   addEventListener('scroll', move, { passive: true }); addEventListener('resize', move); move();
 }
 /* The 25 drafts of 22 December, word for word. */
 (async () => {
   const pile = document.querySelector('.pile'), at = (q) => document.querySelector(q);
-  const list = await fetch('drafts.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const get = () => fetch('drafts.json').then((r) => (r.ok ? r.json() : null)).catch(() => null), list = await get() ?? await new Promise((go) => setTimeout(go, 1500)).then(get);
   if (!list) { at('.method .lead').append(' They did not load. Open the page again to read them.'); return; }
-  const open = (i) => { show(i); const sheet = at('.sheet'), top = sheet.getBoundingClientRect().top; sheet.focus({ preventScroll: true }); if (top < 0 || top > innerHeight * .7) sheet.scrollIntoView({ behavior: calm ? 'instant' : 'smooth' }); };
+  const open = (i) => { show(i); const sheet = at('.sheet'), top = sheet.getBoundingClientRect().top; sheet.focus({ preventScroll: true }); if (top < 84 || top > innerHeight * .7) sheet.scrollIntoView({ behavior: calm ? 'instant' : 'smooth' }); };
   const words = (d, box) => box.replaceChildren(...d.text.split('\n').filter(Boolean).map((line) => {
     const p = document.createElement('p'); let rest = line;
     for (const c of d.cut ?? []) { const i = rest.indexOf(c); if (i < 0) continue; const s = document.createElement('s'); s.textContent = c; p.append(rest.slice(0, i), s); rest = rest.slice(i + c.length); }
     p.append(rest); return p;
   }));
+  const state = (d) => (d.held ? 'Held' : d.why ? 'Stopped' : 'Approved');
   let now = 0;
   const show = (i) => {
     const d = list[now = i], verdict = at('.verdict'), reason = at('.reason');
     at('.where').textContent = `Draft ${i + 1} of 25, for ${d.where}`; words(d, at('.sheet .text')); at('.sheet').classList.toggle('short', d.text.length < 330);
-    verdict.textContent = d.why ? 'Stopped' : 'Approved'; verdict.classList.toggle('stop-it', !!d.why); reason.textContent = d.why ?? 'Everything it says is in the records.';
+    verdict.textContent = state(d); verdict.className = `verdict ${state(d).toLowerCase()}`; reason.textContent = d.why ?? 'Everything it says is in the records.';
     if (d.url) { const a = document.createElement('a'); a.href = d.url; a.textContent = 'See the post'; reason.append(' ', a); }
     pile.querySelectorAll('button').forEach((b, k) => { if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
   };
-  list.forEach((d, i) => { const li = document.createElement('li'), b = document.createElement('button'), t = document.createElement('span'); b.type = 'button'; b.ariaLabel = `Draft ${i + 1}, ${d.why ? 'stopped' : 'approved'}`; t.ariaHidden = 'true'; words(d, t); b.append(t); if (d.why) b.className = 'off'; b.addEventListener('click', () => open(i)); li.append(b); pile.append(li); });
+  list.forEach((d, i) => { const li = document.createElement('li'), b = document.createElement('button'), t = document.createElement('span'); b.type = 'button'; b.ariaLabel = `Draft ${i + 1}, ${state(d).toLowerCase()}`; t.ariaHidden = 'true'; words(d, t); b.append(t); b.className = { Held: 'held', Stopped: 'off', Approved: '' }[state(d)]; b.addEventListener('click', () => open(i)); li.append(b); pile.append(li); });
   at('.next').addEventListener('click', () => open((now + 1) % list.length));
   show(list.findIndex((d) => d.cut?.[0] === 'I stopped both.'));
   for (const q of ['.desk', '.pile', '.key']) at(q).hidden = false;
