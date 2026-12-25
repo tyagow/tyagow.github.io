@@ -1,0 +1,30 @@
+{
+ "name": "Ver por Dentro",
+ "short_name": "Ver por Dentro",
+ "description": "Fly inside everyday things, down to their atoms.",
+ "lang": "en",
+ "id": "./",
+ "start_url": "./?lang=en",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#15181a",
+ "theme_color": "#15181a",
+ "icons": [
+  {
+   "src": "icones/192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icones/512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icones/recorte.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

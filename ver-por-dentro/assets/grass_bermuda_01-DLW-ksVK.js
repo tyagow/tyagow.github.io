@@ -1,0 +1,1 @@
+var e=new URL(`areia_cor-BRwFIcpH.webp`,import.meta.url).href,t=new URL(`areia_normal-RC_IGwW-.webp`,import.meta.url).href,n=new URL(`grass_medium_01-D9BO2iQs.glb`,import.meta.url).href,r=new URL(`grass_bermuda_01-C25-Wgz8.glb`,import.meta.url).href;export{e as i,n,t as r,r as t};

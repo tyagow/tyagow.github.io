@@ -1,0 +1,1 @@
+.controles .cursor-ctl{flex:42%;min-width:0;font-size:13px}.controles .cursor-ctl:last-child:nth-child(2){flex-basis:100%}.controles .escolha{flex:100%}@media (max-width:390px){#ui .ver,#ui .leva,#ui .det{gap:4px;padding-left:7px;padding-right:7px;font-size:13px}#ui .controles .escolha button{padding-left:4px;padding-right:4px;font-size:13px}}

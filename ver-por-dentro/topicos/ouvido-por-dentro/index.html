@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-linguas="pt en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d1216">
+<meta name="description" content="From a ringing bell to the gate that turns vibration into a signal." data-pt-content="Do sino no ar à porta que transforma tremor em sinal.">
+<title data-pt="Como o ouvido ouve? · Ver por Dentro">How does the ear hear? · Ver por Dentro</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23b87a2e'/><circle cx='16' cy='16' r='8.5' fill='%23f6e2b8'/><circle cx='13' cy='13' r='2.6' fill='white'/></svg>">
+<link  rel="manifest" href="../../app-en.webmanifest" data-pt-href="../../app.webmanifest">
+<link  rel="apple-touch-icon" href="../../icones/180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>@view-transition{navigation:auto}::view-transition-old(root){animation-duration:.28s}::view-transition-new(root){animation-duration:.28s}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}.chegando .carregando{background:#15181a var(--quadro) center/cover no-repeat;transition:opacity .7s .55s}.direto .carregando{transition:opacity .5s 60ms}.chegando .carregando>*{opacity:0}.chegando .carregando>i{opacity:1;animation:2.2s step-start both vpd-espera;position:absolute;bottom:18%;left:50%;translate:-50%}@keyframes vpd-espera{0%,99%{opacity:0}}</style><script>((CHAVE, PRAZO) => {
+  try {
+    const raiz = document.documentElement, tema = location.pathname.match(/\/topicos\/([^/]+)\//)?.[1], v = JSON.parse(sessionStorage.getItem(CHAVE) ?? 'null'), fundo = (q) => raiz.style.setProperty('--quadro', `url("${q}")`)
+    if (tema) {
+      if (new URLSearchParams(location.search).get('embed') === '1') return
+      if (v?.tema === tema && v.quadro && Date.now() - v.hora < PRAZO) { fundo(v.quadro); raiz.classList.add('chegando'); if (location.hash) raiz.classList.add('direto') }
+      addEventListener('pagehide', () => { try { const w = JSON.parse(sessionStorage.getItem(CHAVE) ?? 'null'); sessionStorage.setItem(CHAVE, JSON.stringify({ ...(w?.tema === tema ? w : { tema }), voltou: true })) } catch { /* sem armazenamento */ } })
+    } else if (v?.voltou && v.quadro && matchMedia('(prefers-reduced-motion: no-preference)').matches) { fundo(v.quadro); raiz.classList.add('voltando') }
+  } catch { /* sem armazenamento: a página abre como sempre */ }
+})("vpd-passagem",15000)</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ver por Dentro">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="How does the ear hear?">
+<meta property="og:description" content="From a ringing bell to the gate that turns vibration into a signal.">
+<meta property="og:url" content="https://tyagow.github.io/ver-por-dentro/topicos/ouvido-por-dentro/">
+<meta property="og:image" content="https://tyagow.github.io/ver-por-dentro/capas/ouvido-por-dentro.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="Rows of cells inside the ear, their tiny hairs in steps">
+<meta name="twitter:card" content="summary_large_image">
+  <script type="module" crossorigin src="../../assets/ouvido-por-dentro-qEZPdeUe.js"></script>
+  <link rel="modulepreload" crossorigin href="../../assets/escala-CWphQmCz.js">
+  <link rel="modulepreload" crossorigin href="../../assets/app-BCRx3msH.js">
+  <link rel="modulepreload" crossorigin href="../../assets/three.core-BYoksY3U.js">
+  <link rel="modulepreload" crossorigin href="../../assets/materiais-D5VRN5oL.js">
+  <link rel="modulepreload" crossorigin href="../../assets/simulacao-XCv2Y21D.js">
+  <link rel="modulepreload" crossorigin href="../../assets/prova-CMkZFosx.js">
+  <link rel="modulepreload" crossorigin href="../../assets/medidores-D2__wcCx.js">
+  <link rel="modulepreload" crossorigin href="../../assets/detalhe-CcYjdSQz.js">
+  <link rel="modulepreload" crossorigin href="../../assets/historia-Cei8Mjix.js">
+  <link rel="modulepreload" crossorigin href="../../assets/corpo-BQ3b3Z29.js">
+  <link rel="stylesheet" crossorigin href="../../assets/simulacao-DxvO9-Go.css">
+  <link rel="stylesheet" crossorigin href="../../assets/ouvido-por-dentro-CcEmhUEh.css">
+</head>
+<body>
+<canvas class="tela" aria-label="3D simulation: drag up to dive in" data-pt-aria-label="Simulação 3D: arraste para cima para mergulhar"></canvas>
+<div id="ui"></div>
+<div class="carregando"><strong data-pt="Como o ouvido ouve?">How does the ear hear?</strong><i></i><span data-pt="Montando…">Building…</span></div>
+<style>.creditos-link{z-index:3;top:calc(env(safe-area-inset-top) + 14px);left:calc(env(safe-area-inset-left) + 122px);color:#f4f1eaa8;text-shadow:0 1px 10px #00000073;align-items:center;min-height:32px;font-size:13px;text-decoration:none;display:flex;position:fixed}html[lang=en] .creditos-link{margin-left:22px}.embutido .creditos-link{display:none}@media (min-width:821px){.creditos-link{top:26px;left:calc(env(safe-area-inset-left) + 138px)}}</style>
+<a class="creditos-link" href="../../credits/" data-pt-href="../../creditos/" data-pt="Créditos">Credits</a>
+</body>
+</html>

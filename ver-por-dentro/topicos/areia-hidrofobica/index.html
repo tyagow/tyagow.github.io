@@ -7,6 +7,20 @@
 <title>Por que a areia não molhou? · Ver por Dentro</title>
 <meta name="description" content="Do pátio alagado às moléculas: por que a areia repele a água.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23c9a06a'/><path d='M7 18a9 9 0 0 1 18 0c0 2-1 4-2 5H9c-1-1-2-3-2-5z' fill='%23dff3fb'/></svg>">
+<link  rel="manifest" href="../../app.webmanifest" data-en-href="../../app-en.webmanifest">
+<link  rel="apple-touch-icon" href="../../icones/180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>@view-transition{navigation:auto}::view-transition-old(root){animation-duration:.28s}::view-transition-new(root){animation-duration:.28s}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}.chegando .carregando{background:#15181a var(--quadro) center/cover no-repeat;transition:opacity .7s .55s}.direto .carregando{transition:opacity .5s 60ms}.chegando .carregando>*{opacity:0}.chegando .carregando>i{opacity:1;animation:2.2s step-start both vpd-espera;position:absolute;bottom:18%;left:50%;translate:-50%}@keyframes vpd-espera{0%,99%{opacity:0}}</style><script>((CHAVE, PRAZO) => {
+  try {
+    const raiz = document.documentElement, tema = location.pathname.match(/\/topicos\/([^/]+)\//)?.[1], v = JSON.parse(sessionStorage.getItem(CHAVE) ?? 'null'), fundo = (q) => raiz.style.setProperty('--quadro', `url("${q}")`)
+    if (tema) {
+      if (new URLSearchParams(location.search).get('embed') === '1') return
+      if (v?.tema === tema && v.quadro && Date.now() - v.hora < PRAZO) { fundo(v.quadro); raiz.classList.add('chegando'); if (location.hash) raiz.classList.add('direto') }
+      addEventListener('pagehide', () => { try { const w = JSON.parse(sessionStorage.getItem(CHAVE) ?? 'null'); sessionStorage.setItem(CHAVE, JSON.stringify({ ...(w?.tema === tema ? w : { tema }), voltou: true })) } catch { /* sem armazenamento */ } })
+    } else if (v?.voltou && v.quadro && matchMedia('(prefers-reduced-motion: no-preference)').matches) { fundo(v.quadro); raiz.classList.add('voltando') }
+  } catch { /* sem armazenamento: a página abre como sempre */ }
+})("vpd-passagem",15000)</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ver por Dentro">
 <meta property="og:locale" content="pt_BR">
@@ -18,14 +32,21 @@
 <meta property="og:image:height" content="900">
 <meta property="og:image:alt" content="Gota de água em pé sobre a areia">
 <meta name="twitter:card" content="summary_large_image">
-  <script type="module" crossorigin src="../../assets/areia-hidrofobica-DEVvvaSj.js"></script>
-  <link rel="modulepreload" crossorigin href="../../assets/lingua-CR-0kxLg.js">
-  <link rel="modulepreload" crossorigin href="../../assets/materiais-BcOteg4E.js">
-  <link rel="modulepreload" crossorigin href="../../assets/BufferGeometryUtils-BOAszG_s.js">
-  <link rel="modulepreload" crossorigin href="../../assets/grass_bermuda_01-Bdjv-hB8.js">
+  <script type="module" crossorigin src="../../assets/areia-hidrofobica-B76T_QGQ.js"></script>
+  <link rel="modulepreload" crossorigin href="../../assets/escala-CWphQmCz.js">
+  <link rel="modulepreload" crossorigin href="../../assets/app-BCRx3msH.js">
+  <link rel="modulepreload" crossorigin href="../../assets/three.core-BYoksY3U.js">
+  <link rel="modulepreload" crossorigin href="../../assets/materiais-D5VRN5oL.js">
+  <link rel="modulepreload" crossorigin href="../../assets/simulacao-XCv2Y21D.js">
+  <link rel="modulepreload" crossorigin href="../../assets/prova-CMkZFosx.js">
+  <link rel="modulepreload" crossorigin href="../../assets/BufferGeometryUtils-D5qvTtPQ.js">
+  <link rel="modulepreload" crossorigin href="../../assets/GLTFLoader-BGU8hIJn.js">
+  <link rel="modulepreload" crossorigin href="../../assets/mao-C8EN9rzM.js">
+  <link rel="modulepreload" crossorigin href="../../assets/corpo-BQ3b3Z29.js">
   <link rel="modulepreload" crossorigin href="../../assets/ceu-Bxyc3OAQ.js">
-  <link rel="modulepreload" crossorigin href="../../assets/shrub_04-Df-s7hWf.js">
-  <link rel="stylesheet" crossorigin href="../../assets/materiais-3_jzM9G8.css">
+  <link rel="modulepreload" crossorigin href="../../assets/grass_bermuda_01-DLW-ksVK.js">
+  <link rel="modulepreload" crossorigin href="../../assets/mao-0Sl2zvMd.js">
+  <link rel="stylesheet" crossorigin href="../../assets/simulacao-DxvO9-Go.css">
 </head>
 <body>
 <canvas class="tela" aria-label="Simulação 3D: arraste para cima para mergulhar"></canvas>
