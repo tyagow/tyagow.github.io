@@ -231,3 +231,32 @@ footer a:hover { text-decoration: underline; text-decoration-thickness: .06em; t
 
 .sheet:focus { outline: none; }
 .sheet:focus-visible { outline: 3px solid var(--copper); }
+
+/* The team at Filterbuy: one mark for each change */
+.team { padding-block: clamp(80px, 10vw, 150px); }
+.wall { display: grid; }
+.wall > * { grid-area: 1 / 1; }
+.wall .words { max-width: 62%; padding-bottom: 116px; pointer-events: none; }
+.wall h2 { font-size: clamp(38px, 4.9vw, 72px); }
+.wall .lead { margin-top: clamp(20px, 2.4vw, 36px); max-width: 27em; }
+.wall canvas { width: 100%; align-self: end; }
+.axis { position: relative; display: flex; justify-content: space-between; margin-top: 14px; font-size: 17px; color: var(--soft); }
+.axis .here { position: absolute; top: 0; color: var(--ink); font-weight: 700; }
+.team .key i { background: var(--ink); }
+.team .key .mine { background: var(--copper); }
+.team .week { margin-left: auto; font-variant-numeric: tabular-nums; }
+.team .count { font-size: 17px; color: var(--soft); }
+.life { background: #06414a; color: #fff; padding-block: clamp(80px, 10vw, 150px); }
+.cover { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); gap: clamp(28px, 5vw, 88px); align-items: center; }
+.cover img { width: 100%; }
+.cover h2 { font-size: clamp(38px, 5vw, 80px); }
+.cover p { margin-top: 1em; font-size: clamp(20px, 1.7vw, 26px); line-height: 1.42; max-width: 30em; }
+.cover h2 + p { font-size: clamp(22px, 2.1vw, 32px); font-weight: 600; margin-top: 1.1em; }
+.strip { display: flex; gap: clamp(6px, .8vw, 14px); margin-top: clamp(56px, 7vw, 110px); }
+.strip figure { flex: var(--r) 1 0; }
+.strip img { width: 100%; aspect-ratio: var(--r); object-fit: cover; }
+.strip figcaption { padding-inline: 14px; color: #cfe3e5; }
+.life .small { color: #cfe3e5; margin-top: 28px; }
+@media (max-width: 900px) { .cover { grid-template-columns: minmax(0, 1fr); } .cover img { max-width: 380px; } .strip { flex-wrap: wrap; row-gap: 26px; } .strip figure { flex: 1 1 100%; } .strip figure:nth-child(n+3):nth-child(-n+4) { flex: var(--r) 1 0; } }
+@media (max-width: 900px) { .wall .words { max-width: none; padding-bottom: 0; grid-area: auto; } .wall canvas { grid-area: auto; margin-top: 36px; } .team .week { margin-left: 0; width: 100%; } }
+@media (max-width: 700px) { nav { gap: 16px; } .axis .end { display: none; } .axis span { font-size: 16px; } }
