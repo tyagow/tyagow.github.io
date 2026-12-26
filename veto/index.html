@@ -136,6 +136,7 @@ footer{margin-top:104px;border-top:1px solid var(--rule);padding:30px 0 56px;dis
       <h1><b>Veto</b> is a free Mac app that cuts AI text down to what needs a decision from you.</h1>
       <div class="do">
         <button type="button" id="cut" aria-controls="stage" hidden><span>Cut this one</span><kbd>⌥⇧P</kbd></button>
+        <a href="https://github.com/tyagow/veto/releases/latest">Download for Mac</a>
         <a href="https://github.com/tyagow/veto">Source on GitHub</a>
       </div>
     </header>
@@ -256,26 +257,34 @@ footer{margin-top:104px;border-top:1px solid var(--rule);padding:30px 0 56px;dis
     <h2>What is wrong with it today</h2>
     <div>
       <ul class="plain">
-        <li>There is no download yet. You build it.</li>
-        <li>That build has an ad hoc signature, so macOS asks for the permissions again after each one.</li>
+        <li>If you build it yourself, the signature is ad hoc, so macOS asks for the permissions again after each build. The download does not have this problem.</li>
         <li>API keys for the text models are plain text in the app preferences, not in the Keychain.</li>
         <li>In English, the code checks the numbers of an answer. It checks names and words only when the text and the interface are in Portuguese.</li>
-        <li>The updater is in the code and not connected.</li>
+        <li>The updater is in the code and not connected. For a new version, you download it again.</li>
         <li>The code still says MiniBox and PrismTool. Those were the first names.</li>
       </ul>
     </div>
   </div>
 </section>
 
+<section class="in" id="download">
+  <div class="lead">
+    <h2>Get it</h2>
+    <div>
+      <p><a href="https://github.com/tyagow/veto/releases/latest">Download Veto for Mac</a>. macOS 14 or later, Apple silicon or Intel. Open the zip and move Veto to Applications. It is signed, and Apple checked it for malicious software.</p>
+      <p>Then connect a model in the settings before the first shortcut. Until you do, Present only looks for a Splash server on your Mac.</p>
+    </div>
+  </div>
+</section>
+
 <section class="in" id="build">
   <div class="lead">
-    <h2>Build it</h2>
+    <h2>Or build it</h2>
     <div>
       <p>macOS 14 or later and a Swift 6 toolchain. No package dependencies.</p>
 <pre><code>git clone https://github.com/tyagow/veto
 cd veto
 ./scripts/build.sh --install</code></pre>
-      <p>Then connect a model in the settings before the first shortcut. Until you do, Present only looks for a Splash server on your Mac.</p>
     </div>
   </div>
 </section>
