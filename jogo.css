@@ -1,0 +1,78 @@
+/* The pages of one game each: a film that fills the screen, and a line to pull when there are two films. */
+@font-face { font-family: "Mona"; src: url(mona-sans.woff2) format("woff2"); font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; }
+:root { --ink: #0b1118; --soft: #4b5865; --copper: #b8652a; --line: #d5dde4; --edge: clamp(20px, 5vw, 88px); }
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--ink); -webkit-text-size-adjust: 100%; }
+body { font: 400 19px/1.5 "Mona", system-ui, sans-serif; color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid #ffb238; outline-offset: 4px; }
+.wrap { width: min(1520px, 100%); margin-inline: auto; padding-inline: var(--edge); }
+.stage { position: relative; height: 100vh; height: 100svh; min-height: 480px; overflow: hidden; background: var(--ink); color: #fff; }
+.film { position: absolute; inset: 0; overflow: hidden; }
+.film > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.old > img { image-rendering: pixelated; }
+.duel { --x: 50%; }
+/* Each film moves with the line, so its cars stay in the middle of their own side. */
+.duel .film.one > * { translate: calc(var(--x) / 2 - 50%) 0; }
+.duel .film.two { clip-path: inset(0 0 0 var(--x)); }
+.duel .film.two > * { translate: min(var(--x), calc(var(--x) / 2 + 50% - var(--at, 50%))) 0; }
+.stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgb(5 10 16 / .92), rgb(5 10 16 / .55) 24%, rgb(5 10 16 / 0) 46%), linear-gradient(to bottom, rgb(5 10 16 / .72), rgb(5 10 16 / 0) 34%); }
+.pull { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; margin: 0; background: none; appearance: none; -webkit-appearance: none; cursor: ew-resize; touch-action: pan-y; opacity: 0; }
+.rule { position: absolute; z-index: 1; top: 0; bottom: 0; left: var(--x); width: 4px; margin-left: -2px; background: #fff; pointer-events: none; }
+.rule::after { content: ""; position: absolute; top: 50%; left: 50%; width: 60px; height: 60px; margin: -30px; border-radius: 50%; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' fill='none' stroke='%230b1118' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M23 20 13 30l10 10M37 20l10 10-10 10'/%3E%3C/svg%3E"); }
+.pull:focus-visible ~ .rule::after { outline: 4px solid #ffb238; outline-offset: 4px; }
+.top { position: absolute; z-index: 3; left: 0; right: 0; top: 0; padding-top: 22px; pointer-events: none; }
+.top a { pointer-events: auto; font-weight: 600; font-size: 17px; text-decoration: none; display: inline-block; padding: 8px 0; }
+.top a:hover { text-decoration: underline; }
+h1 { font-size: clamp(50px, 8.6vw, 168px); line-height: .92; font-weight: 800; font-stretch: 112%; letter-spacing: -.045em; margin: 10px 0 0 -.04em; text-wrap: balance; }
+.sides { position: absolute; z-index: 3; left: 0; right: 0; bottom: clamp(24px, 5vh, 56px); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 5vw, 88px); align-items: end; pointer-events: none; }
+.sides > div { transition: opacity .2s; }
+.sides > div:last-child:not(:only-child) { padding-left: 10px; }
+.sides > :only-child { grid-column: 1 / -1; }
+.sides b { display: block; font-size: clamp(22px, 2.7vw, 46px); line-height: 1.06; letter-spacing: -.022em; font-stretch: 106%; text-wrap: balance; }
+.sides p { margin-top: .5em; font-size: clamp(16px, 1.5vw, 24px); line-height: 1.35; font-weight: 500; max-width: 30em; }
+.sides .year { font-size: clamp(64px, 14vw, 240px); line-height: .8; font-weight: 800; font-stretch: 112%; letter-spacing: -.055em; }
+.go { pointer-events: auto; display: inline-block; margin-top: 18px; padding: .62em 1.1em .66em; background: #fff; color: var(--ink); font: 700 clamp(17px, 2vw, 30px)/1 "Mona", sans-serif; letter-spacing: -.015em; text-decoration: none; border: 0; cursor: pointer; }
+.go:hover { background: #ffb238; }
+.only { display: none; }
+@media (hover: none) and (pointer: coarse) { .keys .go, .acts .desk { display: none; } .only { display: block; } }
+.gone { opacity: 0; }
+.gone .go { pointer-events: none; }
+.facts { padding-block: clamp(64px, 8vw, 130px); }
+.lead { font-size: clamp(23px, 2.5vw, 40px); line-height: 1.25; font-weight: 600; letter-spacing: -.018em; max-width: 27em; text-wrap: pretty; }
+.lead + .lead { margin-top: .8em; }
+table { width: 100%; margin-top: clamp(40px, 5vw, 80px); border-collapse: collapse; table-layout: fixed; }
+th, td { text-align: left; vertical-align: top; padding: clamp(16px, 1.8vw, 28px) clamp(12px, 2vw, 32px) clamp(16px, 1.8vw, 28px) 0; border-top: 1px solid var(--line); font-size: clamp(18px, 1.6vw, 25px); line-height: 1.35; font-weight: 400; }
+tbody th { color: var(--soft); }
+thead th { border: 0; font-weight: 700; padding-top: 0; }
+td b { display: block; font-size: clamp(34px, 6.2vw, 104px); line-height: .95; font-weight: 800; font-stretch: 110%; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+.ask { margin-top: clamp(48px, 6vw, 96px); font-size: clamp(34px, 5vw, 80px); line-height: 1.02; font-weight: 700; font-stretch: 107%; letter-spacing: -.03em; max-width: 13em; text-wrap: balance; }
+.acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(20px, 2.4vw, 36px); }
+.acts .go { margin: 0; background: var(--ink); color: #fff; }
+.acts .go:hover { background: var(--copper); }
+.fine { margin-top: clamp(36px, 4vw, 64px); max-width: 42em; color: var(--soft); font-size: 18px; }
+footer { background: var(--copper); color: #fff; padding-block: clamp(40px, 5vw, 80px); }
+footer a { font-size: clamp(30px, 4.6vw, 76px); line-height: 1.08; font-weight: 800; font-stretch: 110%; letter-spacing: -.035em; text-decoration: none; text-wrap: balance; display: block; }
+footer a:hover { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .12em; }
+@media (max-width: 700px) {
+  .top { padding-top: 12px; }
+  h1 { font-size: 15vw; }
+  .rule::after { width: 48px; height: 48px; margin: -24px; }
+  .sides .go { margin-top: 14px; padding-inline: .8em; }
+  tr { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); padding-block: 16px; }
+  tbody th { grid-column: 1 / -1; padding: 0 0 8px; font-size: 16px; }
+  thead th:first-child { display: none; }
+  thead tr { border: 0; }
+  th, td { border: 0; padding-block: 0; }
+  td b { font-size: 11.5vw; }
+}
+@media (max-aspect-ratio: 3/4) {
+  .low { height: auto; min-height: 0; display: flex; flex-direction: column; }
+  .low::after { display: none; }
+  .low .top, .low .sides { position: static; }
+  .low .top { padding-bottom: 24px; }
+  .low .sides { order: 2; padding-block: 26px 40px; }
+  .low .film { position: relative; inset: auto; aspect-ratio: 1280 / 590; order: 1; }
+}
+@media (max-height: 520px) { h1 { font-size: 11vh; margin-top: 0; } .sides p { display: none; } .top { padding-top: 6px; } .sides .year { font-size: 22vh; } .stage { min-height: 0; } }

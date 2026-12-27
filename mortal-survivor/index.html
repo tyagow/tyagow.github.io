@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My university game, 15 years later</title>
+<meta name="description" content="In 2011 two students made this game in Java. On 25 December 2026 I gave the old code to my AI agents. Pull the line to see both, then play.">
+<link rel="canonical" href="https://tyagow.dev/mortal-survivor/">
+<link rel="icon" href="../icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tyagow.dev/mortal-survivor/">
+<meta property="og:title" content="My university game, 15 years later">
+<meta property="og:description" content="In 2011 two students made this game in Java. On 25 December 2026 I gave the old code to my AI agents. Pull the line to see both, then play.">
+<meta property="og:image" content="https://tyagow.dev/mortal-survivor/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mortal Survivor in 2011 on the left and in 2026 on the right">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1118">
+<link rel="preload" href="../mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../jogo.css">
+</head>
+<body>
+<main>
+<section class="stage duel">
+  <div class="film one old"><img src="../survivor-2011.png" alt="The game in 2011, seen from above: a soldier, small towers, one enemy, and spots of green, blue and red paint"></div>
+  <div class="film two"><video muted loop autoplay playsinline poster="../survivor.jpg" data-wide="../survivor.mp4" data-tall="../survivor-m.mp4" data-tall-poster="../survivor-m.jpg" aria-label="The same game today in 3D: the soldier defends the base at night, in a desert and in a frozen crypt"></video><noscript><img src="../survivor.jpg" alt="The same game today in 3D: the soldier defends the base at night, in a desert and in a frozen crypt"></noscript></div>
+  <input class="pull" type="range" min="0" max="100" step="0.1" value="50" aria-label="Move the line between 2011 and 2026">
+  <div class="rule"></div>
+  <div class="top"><div class="wrap"><a href="../">Tiago Almeida</a><h1>Mortal Survivor</h1></div></div>
+  <div class="sides wrap"><div><span class="year">2011</span><p>Two students, in Java</p><a class="go" href="https://github.com/tyagow/MortalSurvivor">See the code</a></div><div><span class="year">2026</span><p>My agents, in one day</p><a class="go" href="https://mortal-survivor-2026.vercel.app/?lang=en">Defend it</a></div></div>
+</section>
+<section class="facts wrap">
+  <p class="lead">Paulo Douglas Tefili Filho and I made this game at university. On 25 December I gave the old code to my agents, and they kept its rules.</p>
+  <p class="lead">The towers still cost 200, 400 and 600, and the base still has 10,000 points of life. The camera is new: it goes from the sky to the eyes of the soldier without a cut.</p>
+  <p class="ask">What did you make at university that should come back?</p>
+  <p class="acts"><a class="go" href="https://mortal-survivor-2026.vercel.app/?lang=en">Play it</a><button class="go share" type="button">Send it to a friend</button></p>
+</section>
+</main>
+<footer><div class="wrap"><a href="../#work">See the other things I make with AI agents</a></div></footer>
+<script src="../jogo.js"></script>
+</body>
+</html>
