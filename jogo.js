@@ -1,3 +1,7 @@
+/* If a picture or a film does not come, ask for it again. */
+const again = (el) => { el.tries = (el.tries || 0) + 1; if (el.tries < 9) setTimeout(() => { const at = el.src; el.src = at; if (el.play && el.getBoundingClientRect().top < innerHeight && !matchMedia('(prefers-reduced-motion: reduce)').matches) el.play().catch(() => {}); }, 1200 * el.tries); };
+addEventListener('error', (e) => { if (e.target.matches?.('img, video') && e.target.src) again(e.target); }, true);
+[...document.images].forEach((im) => { if (im.complete && im.src && !im.naturalWidth) again(im); });
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, tall = matchMedia('(max-aspect-ratio: 3/4)').matches;
 document.querySelectorAll('video').forEach((v) => {
   if (tall && v.dataset.tallPoster) v.poster = v.dataset.tallPoster;

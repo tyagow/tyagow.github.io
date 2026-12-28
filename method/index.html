@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How I get work I can trust from AI agents</title>
+<meta name="description" content="One agent writes, and another one reads with the records open. These are the 25 drafts of one day, with what was stopped and why.">
+<meta name="theme-color" content="#0b1118">
+<link rel="canonical" href="https://tyagow.dev/method/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tyagow.dev/method/">
+<meta property="og:title" content="How I get work I can trust from AI agents">
+<meta property="og:description" content="One agent writes, and another one reads with the records open. These are the 25 drafts of one day, with what was stopped and why.">
+<meta property="og:image" content="https://tyagow.dev/method/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.png" type="image/png">
+<link rel="apple-touch-icon" href="../icon.png">
+<link rel="preload" href="../mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<noscript><style>nav { position: absolute; } video { display: none; } .dive, .stage { height: auto; } .stage { position: relative; min-height: 100vh; padding: 30vh var(--edge) 60px; } .line { position: relative; inset: auto; margin-top: 1em; } .line:not(.name) { visibility: visible; font-size: clamp(24px, 2.6vw, 40px); } .quiz { display: none; }</style></noscript>
+</head>
+<body>
+<nav aria-label="Page" class=bar><a href="../">Tiago Almeida</a><a href="../#everything">Everything I made</a></nav>
+<main class="sub">
+<section class="method" id="method">
+  <div class="wrap">
+    <h1 class="t">How I get work I can trust from AI agents</h1>
+    <p class="lead">One agent writes, and another one reads with the records open. On 22 December the writer made 25 drafts of posts about my projects. The checks stopped 14. Two more passed, but posting to LinkedIn was switched off. These are all 25.<noscript> <a href="../drafts.json">Read them here.</a></noscript></p>
+    <div class="desk" hidden>
+      <div class="sheet" tabindex="-1"><p class="where"></p><div class="text"></div></div>
+      <div class="why" aria-live="polite"><p class="verdict"></p><p class="reason"></p><button type="button" class="next">Next draft</button></div>
+    </div>
+    <ol class="pile" aria-label="The 25 drafts" hidden></ol>
+    <p class="key" hidden><span><i class="off"></i>Stopped, 14</span><span><i class="held"></i>Held, 2</span><span><i></i>Approved, 9</span></p>
+    <dl>
+      <div><dt>Agents also look for what nobody asked about.</dt><dd>In one week the workshop in <a href="../flowy/">Flowy.bike</a>, my bike game, was opened 176 times, and nobody bought. An agent found out why: the buy button was hidden behind a timer.</dd></div>
+      <div><dt>Results are read by code, never by a model.</dt><dd>One test needed 1,000 laps in Flowy.bike and got 488. The system wrote “lost” and moved on.</dd></div>
+      <div><dt>The limits are in the machine, not in the prompt.</dt><dd>My agent that only reads runs where macOS blocks writing. A bad instruction hidden in a text cannot change a file.</dd></div>
+    </dl>
+  </div>
+</section>
+<a class="nxt" href="../research/"><span class="wrap"><small>Next</small>What we built in 2021</span></a>
+</main>
+<footer>
+  <div class="wrap">
+    <ul>
+      <li><a href="https://x.com/partiu">X</a></li>
+      <li><a href="https://www.linkedin.com/in/tyagow/">LinkedIn</a></li>
+      <li><a href="https://github.com/tyagow">GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="../site.js"></script>
+<script>
+/* The 25 drafts of 22 December, word for word. */
+(async () => {
+  const pile = document.querySelector('.pile'), at = (q) => document.querySelector(q);
+  const get = () => fetch('../drafts.json').then((r) => (r.ok ? r.json() : null)).catch(() => null), list = await get() ?? await new Promise((go) => setTimeout(go, 1500)).then(get);
+  if (!list) { at('.method .lead').append(' They did not load. Open the page again to read them.'); return; }
+  const open = (i) => { show(i); const sheet = at('.sheet'), top = sheet.getBoundingClientRect().top; sheet.focus({ preventScroll: true }); if (top < 84 || top > innerHeight * .7) sheet.scrollIntoView({ behavior: calm ? 'instant' : 'smooth' }); };
+  const words = (d, box) => box.replaceChildren(...d.text.split('\n').filter(Boolean).map((line) => {
+    const p = document.createElement('p'); let rest = line;
+    for (const c of d.cut ?? []) { const i = rest.indexOf(c); if (i < 0) continue; const s = document.createElement('s'); s.textContent = c; p.append(rest.slice(0, i), s); rest = rest.slice(i + c.length); }
+    p.append(rest); return p;
+  }));
+  const state = (d) => (d.held ? 'Held' : d.why ? 'Stopped' : 'Approved');
+  let now = 0;
+  const show = (i) => {
+    const d = list[now = i], verdict = at('.verdict'), reason = at('.reason');
+    at('.where').textContent = `Draft ${i + 1} of 25, for ${d.where}`; words(d, at('.sheet .text')); at('.sheet').classList.toggle('short', d.text.length < 330);
+    verdict.textContent = state(d); verdict.className = `verdict ${state(d).toLowerCase()}`; reason.textContent = d.why ?? 'Everything it says is in the records.';
+    if (d.url) { const a = document.createElement('a'); a.href = d.url; a.textContent = 'See the post'; reason.append(' ', a); }
+    pile.querySelectorAll('button').forEach((b, k) => { if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+  };
+  list.forEach((d, i) => { const li = document.createElement('li'), b = document.createElement('button'), t = document.createElement('span'); b.type = 'button'; b.ariaLabel = `Draft ${i + 1}, ${state(d).toLowerCase()}`; t.ariaHidden = 'true'; words(d, t); b.append(t); b.className = { Held: 'held', Stopped: 'off', Approved: '' }[state(d)]; b.addEventListener('click', () => open(i)); li.append(b); pile.append(li); });
+  at('.next').addEventListener('click', () => open((now + 1) % list.length));
+  show(list.findIndex((d) => d.cut?.[0] === 'I stopped both.'));
+  for (const q of ['.desk', '.pile', '.key']) at(q).hidden = false;
+})();
+</script>
+</body>
+</html>

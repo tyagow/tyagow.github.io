@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Two US patents and two papers on language models</title>
+<meta name="description" content="In 2021 my team had GPT-3 writing exam questions, 20 months before ChatGPT. Answer one of them.">
+<meta name="theme-color" content="#0b1118">
+<link rel="canonical" href="https://tyagow.dev/research/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tyagow.dev/research/">
+<meta property="og:title" content="Two US patents and two papers on language models">
+<meta property="og:description" content="In 2021 my team had GPT-3 writing exam questions, 20 months before ChatGPT. Answer one of them.">
+<meta property="og:image" content="https://tyagow.dev/research/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.png" type="image/png">
+<link rel="apple-touch-icon" href="../icon.png">
+<link rel="preload" href="../mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<noscript><style>nav { position: absolute; } video { display: none; } .dive, .stage { height: auto; } .stage { position: relative; min-height: 100vh; padding: 30vh var(--edge) 60px; } .line { position: relative; inset: auto; margin-top: 1em; } .line:not(.name) { visibility: visible; font-size: clamp(24px, 2.6vw, 40px); } .quiz { display: none; }</style></noscript>
+</head>
+<body>
+<nav aria-label="Page" class=bar><a href="../">Tiago Almeida</a><a href="../#everything">Everything I made</a></nav>
+<main class="sub">
+<section class="research wrap" id="research">
+  <h1 class="t">What my team built with language models in 2021</h1>
+  <div class="race">
+    <p class="lead">Catalog reads a textbook and says which school standard each section teaches. We gave the same biology book to Catalog and to an experienced science teacher.</p>
+    <dl>
+      <div><dt>The teacher <b>520 minutes</b></dt><dd><i style="width:100%"></i></dd></div>
+      <div><dt>Catalog <b>about 2 minutes</b></dt><dd><i style="width:.385%"></i></dd></div>
+    </dl>
+    <p class="note">The right standard was in Catalog’s first three suggestions <b>77%</b> of the time. For the teacher it was <b>70%</b>.</p>
+  </div>
+  <div class="gen">
+    <figure>
+      <picture><source media="(max-width: 700px)" srcset="../generate-m.webp" width="840" height="740"><img src="../generate.webp" width="1270" height="1038" loading="lazy" alt="The Generate screen: a nursing question written by the model, eight possible answers to choose from, and quality metrics beside it" style="background:url(data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAAAQAwCdASokAB0APxGEuVcsKCWjpWgBgCIJaQAAKYXNOAAA/u9qL/7SH+t9+75paACt4AAA) center/cover"></picture>
+      <figcaption>Generate on 11 March 2021. ChatGPT opened on 30 November 2022.</figcaption>
+    </figure>
+    <div class="say">
+      <p>At Finetune I led the innovation team that built Catalog and Generate. In Generate, the model writes an exam question, and a person picks the right answer and three wrong ones, then edits.</p>
+      <p>An expert made 50 nursing questions with it, at 2.7 minutes each. By hand, the estimate was 20 to 30 minutes.</p>
+      <p>The same expert reviewed 80 questions without knowing which 40 came from the AI. Median score: 6 of 7 for the human ones, 5.5 for ours.</p>
+    </div>
+  </div>
+  <div class="quiz">
+    <p class="lead">Our model wrote this question in 2021, with the four answers. What do you say?</p>
+    <p class="ask" id="ask">An 80-year-old female falls out of her wheelchair and on to the floor in the clinic waiting area. She is on oxygen and has an indwelling catheter. The nurse begins to set up equipment and ask questions to assess the client’s complaints. When assessing this client, the nurse is primarily concerned with:</p>
+    <div class="options" role="group" aria-labelledby="ask">
+      <button type="button">Pain level and location</button>
+      <button type="button" data-right>Breathing and respiratory status</button>
+      <button type="button">Capillary refill and sensation in all extremities</button>
+      <button type="button">Mental status</button>
+    </div>
+    <p class="reply" aria-live="polite"></p>
+  </div>
+</section>
+<section class="docs" id="papers">
+  <div class="wrap">
+    <h2>Co-inventor of two US patents, co-author of two papers</h2>
+    <ul>
+      <li><a href="https://patents.google.com/patent/US12277870B2/en">
+        <span class="page"><img src="../doc-patent-1.webp" width="900" height="1165" loading="lazy" alt="First page of patent US 12,277,870 B2" style="background:url(data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAAAwBACdASocACQAPxF6sFKsJ6QiqqoBgCIJaQAATLscy4N0YTVzoaOxqgAA/u9KGr824M/3eFd5fUssBwHNwPiZC6ut+agAAAA=) center/cover"><i style="left:32.3%;top:26.1%;width:13.4%;height:1.4%"></i></span>
+        <strong>How to group sample questions so that a language model writes good new ones</strong><span>US 12,277,870, April 2025.</span></a></li>
+      <li><a href="https://patents.google.com/patent/US12688368B2/en">
+        <span class="page"><img src="../doc-patent-2.webp" width="900" height="1160" loading="lazy" alt="First page of patent US 12,688,368 B2" style="background:url(data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAABQAwCdASocACQAPxF4r1GsJy6iqqwB0CIJaQAASxOY4HI/QAD+70oaOTrSpHzXNPRUVly7ENVstO6d0v0mrAAA) center/cover"><i style="left:32.3%;top:23.5%;width:13.4%;height:1.4%"></i></span>
+        <strong>How to match any content to a set of standards by its meaning</strong><span>US 12,688,368, July 2026. <span class="one">GPT-3</span> is named in the text.</span></a></li>
+      <li><a href="https://educationaldatamining.org/EDM2021/virtual/static/pdf/EDM21_paper_271.pdf">
+        <span class="page"><img src="../doc-paper-1.webp" width="900" height="1165" loading="lazy" alt="First page of the paper Generate" style="background:url(data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADwAwCdASocACQAPxF6tlMsJ6UipWzJgCIJaQAAJ6TG/JNxTk+G07AAAP7u864YVitE9fUhhNM9Ymy3uAO/RuAAAAA=) center/cover"><i style="left:64.3%;top:10.9%;width:13.1%;height:1.8%"></i></span>
+        <strong>Generate: a model writes the exam question, a person decides</strong><span>Educational Data Mining, 2021. With Saad Khan and Jesse Hamer.</span></a></li>
+      <li><a href="https://educationaldatamining.org/EDM2021/virtual/static/pdf/EDM21_paper_274.pdf">
+        <span class="page"><img src="../doc-paper-2.webp" width="900" height="1165" loading="lazy" alt="First page of the paper Catalog" style="background:url(data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAAAQBACdASocACQAPxF4tVMsJyWipWzJgCIJaQAAJ6TlXr8qseldhlt4AAD+7vOuGFYrRPVBPGeOufe8Wk9YFBeaAAA=) center/cover"><i style="left:74.8%;top:10.9%;width:13.1%;height:1.8%"></i></span>
+        <strong>Catalog: a model matches a textbook to school standards</strong><span>Educational Data Mining, 2021. With Saad Khan, Joshua Rosaler and Jesse Hamer.</span></a></li>
+    </ul>
+  </div>
+</section>
+<a class="nxt" href="../team/"><span class="wrap"><small>Next</small>What we changed at Filterbuy</span></a>
+</main>
+<footer>
+  <div class="wrap">
+    <ul>
+      <li><a href="https://x.com/partiu">X</a></li>
+      <li><a href="https://www.linkedin.com/in/tyagow/">LinkedIn</a></li>
+      <li><a href="https://github.com/tyagow">GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="../site.js"></script>
+<script>
+/* The question that the model wrote in 2021. */
+{
+  const quiz = document.querySelector('.quiz'), all = [...quiz.querySelectorAll('button')], reply = quiz.querySelector('.reply');
+  all.forEach((b) => b.addEventListener('click', () => {
+    const right = 'right' in b.dataset;
+    if (quiz.classList.contains('done')) return;
+    quiz.classList.add('done'); all.forEach((o) => { o.ariaDisabled = 'true'; if ('right' in o.dataset) o.classList.add('right'); });
+    if (!right) b.classList.add('wrong');
+    reply.textContent = (right ? 'Yes, that is the answer in our paper.' : 'The answer in our paper is breathing.') + ' We printed this question there in June 2021.';
+  }));
+}
+</script>
+</body>
+</html>

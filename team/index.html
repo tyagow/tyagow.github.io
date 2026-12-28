@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Six times the changes, and a smaller share undone</title>
+<meta name="description" content="Every mark is one change that the engineering team at Filterbuy merged, week by week, from April 2024 to December 2026.">
+<meta name="theme-color" content="#0b1118">
+<link rel="canonical" href="https://tyagow.dev/team/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tyagow.dev/team/">
+<meta property="og:title" content="Six times the changes, and a smaller share undone">
+<meta property="og:description" content="Every mark is one change that the engineering team at Filterbuy merged, week by week, from April 2024 to December 2026.">
+<meta property="og:image" content="https://tyagow.dev/team/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.png" type="image/png">
+<link rel="apple-touch-icon" href="../icon.png">
+<link rel="preload" href="../mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<noscript><style>nav { position: absolute; } video { display: none; } .dive, .stage { height: auto; } .stage { position: relative; min-height: 100vh; padding: 30vh var(--edge) 60px; } .line { position: relative; inset: auto; margin-top: 1em; } .line:not(.name) { visibility: visible; font-size: clamp(24px, 2.6vw, 40px); } .quiz { display: none; }</style></noscript>
+</head>
+<body>
+<nav aria-label="Page" class=bar><a href="../">Tiago Almeida</a><a href="../#everything">Everything I made</a></nav>
+<main class="sub">
+<section class="team wrap" id="team">
+  <div class="wall">
+    <div class="words">
+      <h1 class="t">Six times the changes at Filterbuy, and a smaller share undone</h1>
+      <p class="lead">I became VP of Technology in April 2025. In the twelve months before, about 13 people a month merged 1,622 changes and had to undo 47. In the last twelve, about 18 a month merged 10,653 and had to undo 55.</p>
+    </div>
+    <canvas role="img" aria-label="One mark for each change, week by week from April 2024 to December 2026. About 30 a week before April 2025, and more than 300 a week in December 2026."></canvas>
+  </div>
+  <p class="axis"><span>April 2024</span><span class="here">April 2025, I arrive</span><span class="end">December 2026</span></p>
+  <p class="key"><span><i class="mine"></i>Mine, 1,143</span><span><i></i>The team</span><span class="week" aria-live="polite">Every mark is one change.</span></p>
+  <div class="two">
+    <h3>We changed who writes the code</h3>
+    <div><p>I hired engineers, and people from my older teams came back to work with me. Then the agents came in. In June 2025 no change mentioned Claude, the AI. This December more than half do.</p>
+    <p>We are building a review gate. AI models from up to three companies can read a change, and plain code, not a model, will decide if it goes in.</p>
+    <p>We build the software the company runs on instead of buying it. An app like that used to take at least ten people and a year. Now a first version takes, on average, one or two engineers and one or two months. Forty salespeople and twenty people in customer support work in ours every day.</p>
+    <p>The newest one is a software factory. A person asks for a change in Slack, an agent writes it, the factory runs the tests, and a second AI reviews it.</p>
+    <p class="links"><a href="https://www.remotely.works/customer-stories/filterbuy-custom-apps-claude-code">Read the interview</a></p>
+    <p class="count">Counted in GitHub on 26 December 2026, without bots and most release merges. A change is undone when the title of another one says it reverts it.</p></div>
+  </div>
+</section>
+<a class="nxt" href="../life/"><span class="wrap"><small>Next</small>Kite and bike</span></a>
+</main>
+<footer>
+  <div class="wrap">
+    <ul>
+      <li><a href="https://x.com/partiu">X</a></li>
+      <li><a href="https://www.linkedin.com/in/tyagow/">LinkedIn</a></li>
+      <li><a href="https://github.com/tyagow">GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="../site.js"></script>
+<script>
+/* The wall: one mark for each merged change. A column is a week, and a month on a phone. */
+{
+  const weeks = [19,29,47,64,43,42,32,53,50,48,30,24,36,24,29,41,42,43,38,45,35,60,46,40,31,43,30,29,10,27,14,23,17,19,21,27,18,17,7,11,13,23,14,32,24,20,10,32,18,29,37,56,48,34,23,23,25,17,23,18,22,15,18,[16,1],24,28,21,[42,1],42,30,[34,1],33,57,36,33,71,42,[59,2],65,[67,5],27,48,37,31,70,[37,2],[40,2],[52,3],[84,15],[65,12],[24,6],[41,7],40,60,[60,2],63,70,76,76,[102,3],[105,1],[81,1],225,[250,6],[282,10],195,20,106,[246,7],[267,62],138,161,[159,40],119,[135,1],[187,3],221,[183,1],[274,4],[214,2],[223,8],[222,24],[276,49],[249,6],[237,14],[270,22],[234,20],[271,32],[202,7],[211,12],[176,8],[231,23],[333,30],[357,95],[290,70],[226,52],[270,71],[352,42],[320,9],[322,58],[634,182],[382,71],[209,38]], wall = document.querySelector('.wall'), canvas = wall.querySelector('canvas'), ctx = canvas.getContext('2d'), week = document.querySelector('.team .week'), here = document.querySelector('.team .here'), start = Date.UTC(2024, 3, 1), DAY = 864e5;
+  const all = weeks.map((w, i) => ({ n: w[0] ?? w, mine: w[1] ?? 0, at: new Date(start + i * 7 * DAY), i })), months = [];
+  for (const w of all) { const k = w.at.toISOString().slice(0, 7), m = months.at(-1); if (m?.k === k) { m.n += w.n; m.mine += w.mine; } else months.push({ ...w, k }); }
+  const cols = phone ? months : all, row = phone ? 5 : 3, arrive = cols.findIndex((c) => (phone ? c.k === '2025-04' : c.i === 52)), gap = phone ? 6 : 14, most = Math.max(...cols.map((c) => c.n));
+  let wide = 0, step = 0;
+  const x = (i) => i * step + (i >= arrive ? gap : 0);
+  const draw = () => {
+    const d = devicePixelRatio || 1; wide = canvas.parentElement.clientWidth; step = (wide - gap) / cols.length;
+    const pitch = step / (row + .6), high = Math.ceil(most / row) * pitch + 4; canvas.style.height = `${high}px`; canvas.width = wide * d; canvas.height = high * d; ctx.scale(d, d);
+    cols.forEach((c, i) => { for (let k = 0; k < c.n; k += 1) { ctx.fillStyle = k < c.mine ? '#b8652a' : i < arrive ? '#9aa7b3' : '#0b1118'; ctx.fillRect(x(i) + (k % row) * pitch, high - (Math.floor(k / row) + 1) * pitch, pitch * .74, pitch * .74); } });
+    here.style.left = `${x(arrive)}px`;
+  };
+  addEventListener('resize', () => { if (canvas.parentElement.clientWidth !== wide) draw(); }); draw();
+  canvas.addEventListener('pointermove', (e) => {
+    const at = e.offsetX, c = cols[Math.max(0, Math.min(cols.length - 1, Math.floor((at - (at > x(arrive) ? gap : 0)) / step)))];
+    const when = c.at.toLocaleDateString('en-GB', { timeZone: 'UTC', ...(phone ? {} : { day: 'numeric' }), month: 'long', year: 'numeric' });
+    week.textContent = `${phone ? '' : 'Week of '}${when}: ${c.n.toLocaleString('en')} changes${c.mine ? `, ${c.mine} mine` : ''}.`;
+  });
+}
+
+</script>
+</body>
+</html>
