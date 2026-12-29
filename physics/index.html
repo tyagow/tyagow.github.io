@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The track is smooth. The train still jolts.</title>
+<meta name="description" content="Turn a sheet of paper and feel the jolt hidden in the math of a particle collision. Six findings from a team of AI agents.">
+<meta name="theme-color" content="#04060d">
+<link rel="canonical" href="https://tyagow.dev/physics/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tyagow.dev/physics/">
+<meta property="og:title" content="The track is smooth. The train still jolts.">
+<meta property="og:description" content="Turn a sheet of paper and feel the jolt hidden in the math of a particle collision. Six findings from a team of AI agents.">
+<meta property="og:image" content="https://tyagow.dev/physics/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.png" type="image/png">
+<link rel="apple-touch-icon" href="../icon.png">
+<link rel="preload" href="../mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:Mona;src:url(../mona-sans.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
+@view-transition{navigation:auto}
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:#04060d;color:#fff;font:400 18px/1.45 Mona,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}#d{touch-action:none;cursor:grab}body.puxa #d{cursor:grabbing}body[data-state=draw] #d{cursor:crosshair}
+:root{--e:clamp(20px,4.6vw,88px)}
+#veu{position:fixed;inset:0;pointer-events:none;background:linear-gradient(75deg,rgb(4 6 13/.86),rgb(4 6 13/.5) 34%,rgb(4 6 13/0) 56%)}
+nav{position:fixed;z-index:3;top:0;left:0;right:0;display:flex;gap:28px;padding:18px var(--e);font-weight:600;font-size:16px}nav a{color:#fff;text-decoration:none;padding:6px 0}nav a:hover{text-decoration:underline;text-underline-offset:.25em}
+.t{position:fixed;z-index:2;left:var(--e);bottom:clamp(112px,16vh,168px);width:min(37vw,620px);pointer-events:none}
+h1{font-weight:760;font-stretch:108%;font-size:clamp(40px,4.9vw,86px);line-height:.98;letter-spacing:-.035em;text-wrap:balance}
+.t p{margin-top:20px;font-size:clamp(18px,1.4vw,23px);line-height:1.4;color:#d9e2f2;text-wrap:pretty;max-width:27em}
+.t b{color:#ffbe4d;font-weight:700}
+.t.muda h1,.t.muda p{opacity:0;translate:0 14px}.t h1,.t p{transition:opacity .34s,translate .5s cubic-bezier(.2,.8,.2,1)}.t p{transition-delay:.05s}
+#num{position:fixed;z-index:2;right:var(--e);top:clamp(84px,13vh,130px);text-align:right;pointer-events:none;opacity:0;transition:opacity .4s}#num.on{opacity:1}
+#num strong{display:block;font-weight:800;font-stretch:112%;font-size:clamp(76px,11vw,200px);line-height:.84;letter-spacing:-.05em}#num span{display:block;margin-top:14px;font-size:clamp(16px,1.25vw,20px);color:#d9e2f2}
+#fio{position:fixed;z-index:3;left:var(--e);right:var(--e);bottom:34px;display:flex;align-items:center;gap:clamp(18px,2.4vw,40px)}
+#fio ol{list-style:none;padding:0;display:flex;gap:6px;flex:1;max-width:760px}#fio li{flex:1}#fio li button{all:unset;display:block;width:100%;cursor:pointer;padding:14px 0 6px;font-size:14px;font-weight:600;color:#93a2bd;white-space:nowrap;transition:color .2s}#fio li button::before{content:"";display:block;height:3px;margin-bottom:9px;background:linear-gradient(to right,#ffbe4d var(--k,0%),rgb(255 255 255/.24) var(--k,0%));transition:height .2s}#fio li button:hover{color:#fff}#fio li button:hover::before{height:5px}#fio [aria-current]{color:#fff!important}
+button:focus-visible,a:focus-visible{outline:2px solid #ffbe4d!important;outline-offset:4px}
+#ir{all:unset;margin-left:auto;cursor:pointer;font-weight:700;font-size:17px;background:#ffbe4d;color:#140b00;padding:11px 18px 12px;transition:background .2s,translate .3s}#ir:hover{background:#fff;translate:0 -2px}
+#ferr{position:fixed;z-index:3;left:var(--e);bottom:104px;display:flex;gap:8px;opacity:0;pointer-events:none;transition:opacity .3s}body[data-state=draw] #ferr{opacity:1;pointer-events:auto}#ferr button{all:unset;cursor:pointer;font-size:15px;font-weight:600;padding:7px 12px;color:#fff;box-shadow:inset 0 0 0 1px rgb(255 255 255/.3)}#ferr button:hover{background:#fff;color:#04060d}
+body[data-state=draw] .t{bottom:168px}
+#tudo{position:fixed;z-index:2;inset:72px 0 96px;padding:0 var(--e);display:none;overflow:auto;scrollbar-width:none}body[data-state=all] #tudo{display:block}body[data-state=all] .t{display:none}body[data-state=all] #veu{background:rgb(4 6 13/.38)}
+#tudo h1{font-size:clamp(36px,3.8vw,64px)}.cab{display:flex;align-items:end;gap:clamp(20px,4vw,72px);margin:1vh 0 2.6vh}.cab p{max-width:32em;color:#d9e2f2;text-wrap:pretty}
+.lista{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(16px,2.6vh,30px) clamp(16px,1.9vw,34px);align-items:start}
+.lista a{color:#fff;text-decoration:none;display:block;opacity:0;translate:0 26px;animation:sobe .7s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*60ms)}@keyframes sobe{to{opacity:1;translate:0 0}}.lista a:first-child{grid-column:span 2}
+.lista i{display:block;height:min(19.5vh,190px);background:rgb(120 160 235/.075);transition:background .25s}.lista a:hover i{background:rgb(120 160 235/.17)}.lista canvas{position:static;width:100%;height:100%;padding:12px;transition:scale .6s cubic-bezier(.2,.8,.2,1)}.lista a:hover canvas{scale:1.06}.lista a:hover strong{text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:2px}
+.lista strong{display:block;margin-top:14px;font-size:clamp(18px,1.35vw,23px);line-height:1.15;letter-spacing:-.015em}.lista span{display:block;margin-top:7px;font-size:16px;line-height:1.38;color:#c3cfe2}
+@media (max-width:820px){#veu{background:linear-gradient(to top,rgb(4 6 13/.9),rgb(4 6 13/.6) 40%,rgb(4 6 13/0) 62%)}nav{padding:12px var(--e);font-size:15px}
+.t{right:var(--e);width:auto;bottom:auto;top:51svh}h1{font-size:clamp(36px,10.4vw,46px)}.t p{margin-top:12px;font-size:17px;line-height:1.36}
+#num{top:64px}#num strong{font-size:92px}#num span{font-size:15px;margin-top:8px}
+#fio{bottom:max(14px,env(safe-area-inset-bottom));gap:14px}#fio li button{font-size:0;padding:16px 0}#fio li button::before{margin:0}#ir{font-size:16px;padding:10px 14px 11px}
+#ferr{bottom:72px}body[data-state=draw] .t{top:auto;bottom:122px}body[data-state=draw] .t p{font-size:16px}
+#tudo{inset:56px 0 74px}.cab{display:block}.cab p{margin-top:10px;font-size:17px}.lista{grid-template-columns:1fr 1fr;row-gap:26px}.lista a:first-child{grid-column:1/-1}.lista i{height:150px}.lista a:first-child i{height:190px}.lista strong{font-size:18px}.lista span{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.t h1,.t p,.lista a{transition:none;animation:none;opacity:1;translate:none}}
+
+body[data-state=turn] #d,body[data-state=inside] #d,body[data-state=test] #d{cursor:grab}body[data-state=all] #d{pointer-events:none}
+#roda{position:fixed;z-index:3;right:var(--e);top:42vh;width:min(20vw,330px);display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+#roda button{all:unset;box-sizing:border-box;cursor:pointer;display:block;padding:7px 5px 5px;text-align:center;font-size:14px;line-height:1.1;font-weight:600;color:#a9b7d0;transition:color .2s,background .2s}#roda svg{display:block;width:100%;max-width:44px;margin:0 auto 5px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linejoin:round}#roda button:hover{color:#fff;background:rgb(120 160 235/.16)}#roda [aria-pressed=true]{color:#ffbe4d}
+#roda{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .3s}body[data-state=draw] #roda{opacity:1;pointer-events:auto;visibility:visible}#ferr{visibility:hidden}body[data-state=draw] #ferr{visibility:visible}body[data-state=draw] .t h1{font-size:clamp(38px,3.7vw,64px)}.t h1 span{display:block}
+.lista{grid-template-columns:repeat(3,1fr)}.lista a:first-child{grid-column:auto}.lista i{height:min(23vh,230px)}.lista a:focus-visible{outline-offset:6px!important}
+#ach{position:fixed;inset:0;z-index:8;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;background:#04060d;color:#fff;overflow:auto}#ach[open]{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);animation:como .42s cubic-bezier(.2,.8,.2,1)}#ach::backdrop{background:transparent}
+#ach .quadro{position:sticky;top:0;height:100vh;display:grid;place-items:center;background:radial-gradient(60% 60% at 50% 50%,#12234a,#070c1a 74%)}#ach .quadro canvas{position:static;width:min(84%,76vh);height:min(76vh,84%)}
+#ach .conta{align-self:center;padding:96px var(--e) 48px clamp(28px,4vw,76px)}#ach h1{outline:0;font-size:clamp(38px,4.1vw,72px)}#ach p{margin-top:20px;font-size:clamp(18px,1.35vw,22px);line-height:1.46;color:#d9e2f2;max-width:33em;text-wrap:pretty}#ach p.fonte{font-size:16px;color:#a9b7d0}#ach p a{color:inherit;text-underline-offset:.2em}
+#ach .passos{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:36px}#ach .passos a{color:#fff;font-weight:600;font-size:17px;text-underline-offset:.25em;text-decoration-thickness:1px;padding:10px 0}#ach .passos button,#ach .fecha{all:unset;cursor:pointer;font-weight:700;font-size:17px;padding:11px 18px 12px;background:#ffbe4d;color:#140b00}#ach .fecha{position:fixed;z-index:1;top:14px;right:var(--e);background:#fff;color:#04060d;padding:10px 16px 11px}
+#como p a{color:inherit;text-underline-offset:.2em}
+body.sem3d #fio ol,body.sem3d #g{display:none}
+@media (max-width:820px){#roda{left:calc(var(--e) - 6px);right:calc(var(--e) - 6px);width:auto;top:49.5svh;display:flex;overflow-x:auto;scrollbar-width:none;gap:0}#roda button{flex:0 0 58px;padding:8px 9px 6px}body[data-state=draw] .t h1{font-size:clamp(30px,8.6vw,38px)}body[data-state=draw] .t p{font-size:16px;margin-top:8px}body[data-state=draw] .t{bottom:128px}
+.lista{grid-template-columns:1fr 1fr}.lista i,.lista a:first-child i{height:140px}#ach[open]{display:block}#ach .quadro{position:static;height:44svh}#ach .quadro canvas{width:38svh;height:38svh}#ach .conta{padding:24px var(--e) 40px}#ach p{font-size:17px;margin-top:14px}#ach .passos{margin-top:26px}}
+#num span{text-shadow:0 0 10px #04060d,0 0 10px #04060d,0 0 4px #04060d}
+@media (max-width:820px) and (max-height:740px){body:not([data-state=draw]) .t{top:46.5svh}#roda{top:47svh}#roda button{padding:5px 9px 4px}#roda svg{max-width:34px;margin-bottom:3px}body[data-state=draw] .t{bottom:114px}body[data-state=draw] .t p{font-size:14px;line-height:1.27;margin-top:5px}body[data-state=draw] .t h1{font-size:23px}#ferr{bottom:68px}.t p{font-size:15.5px}h1{font-size:33px}}
+@media (min-width:821px) and (max-height:760px){.lista i{height:19vh}.t h1{font-size:clamp(38px,4vw,60px)}.t p{font-size:17px;margin-top:14px}}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}#ach[open]{animation:none}}
+</style>
+</head>
+<body data-state="turn">
+<canvas id="g" aria-hidden="true"></canvas><div id="veu"></div><canvas id="d" tabindex="0" role="slider" aria-label="Drag left or right" aria-valuemin="-42" aria-valuemax="42" aria-valuenow="40"></canvas>
+<nav aria-label="Page"><a href="../">Tiago Almeida</a><a href="#" id="inicio">Physics</a></nav>
+<main>
+<div class="t" aria-live="polite"><h1>Turn the sheet</h1><p>Two gluons collide, and three fly out along it. In one position the math jolts. We can tell you where, and how hard.</p></div>
+<div id="num"><strong></strong><span></span></div>
+<div id="roda" role="group" aria-label="Stars"></div>
+<div id="ferr"><button id="choque">See the collision</button></div>
+<div id="tudo"><div class="cab"><h1>This is what survived</h1><p>I point a team of AI agents at hard questions in physics. They calculate, then try to break each other’s answers.</p></div><div class="lista"><a href="#jolt" style="--i:0"><i><canvas data-g="jolt" aria-hidden="true"></canvas></i><strong>The jolt in a smooth track</strong><span>454 numbers predicted. 453 could be tested. All 453 matched, within 1%.</span></a><a href="#light" style="--i:1"><i><canvas data-g="light" aria-hidden="true"></canvas></i><strong>The sealed number</strong><span>The same recipe, with light. Ours on top, locked before we looked. The published one below.</span></a><a href="#higgs" style="--i:2"><i><canvas data-g="higgs" aria-hidden="true"></canvas></i><strong>Forty-eight notes, none out of tune</strong><span>Now with a Higgs in it. 48 of 48 numbers match, to about 14 digits.</span></a><a href="#map" style="--i:3"><i><canvas data-g="map" aria-hidden="true"></canvas></i><strong>Where a corner can hide</strong><span>With massless particles, this layer of the math has only two basic kinds of place for an extra corner.</span></a><a href="#star" style="--i:4"><i><canvas data-g="star" aria-hidden="true"></canvas></i><strong>Draw a star. Read a collision.</strong><span>The thinnest regular star with eleven points gives 42.</span></a><a href="#gear" style="--i:5"><i><canvas data-g="gear" aria-hidden="true"></canvas></i><strong>Inside the ticking clock</strong><span>Four faint gluons, one layer deeper. Our formula minus the published one: exactly zero.</span></a></div></div>
+<div id="fio"><ol></ol><button id="ir">Look inside</button></div>
+</main>
+<dialog id="ach"><button class="fecha">Close</button><div class="dentro" style="display:contents"></div></dialog>
+<noscript><style>html,body{overflow:auto;height:auto}#tudo{position:static;display:block;padding-top:40px}.lista a{opacity:1;translate:none;animation:none}#fio,#num,#ferr,#roda,.lista i{display:none}.t{position:static;padding:90px var(--e) 0;width:auto}</style></noscript>
+<script src="app.js" defer></script>
+</body></html>
