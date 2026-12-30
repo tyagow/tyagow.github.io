@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><!--i18n--><script>(()=>{const d=document,u=new URL(location),q=u.searchParams.get("lang");let s;try{if(q==="pt"||q==="en")localStorage.setItem("lingua",q);s=localStorage.getItem("lingua")}catch{}s=q||s;let z="";try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch{}if(s?s==="pt":/^(Brazil\/|Europe\/Lisbon|Portugal|Atlantic\/(Azores|Madeira|Cape_Verde)|Africa\/(Luanda|Maputo|Bissau|Sao_Tome)|America\/(Sao_Paulo|Araguaina|Bahia|Belem|Boa_Vista|Campo_Grande|Cuiaba|Eirunepe|Fortaleza|Maceio|Manaus|Noronha|Porto_Acre|Porto_Velho|Recife|Rio_Branco|Santarem))/.test(z)||/^pt/i.test(navigator.language||"")){u.searchParams.delete("lang");d.documentElement.style.visibility="hidden";location.replace("/pt"+u.pathname+u.search+u.hash);return}if(q){u.searchParams.delete("lang");history.replaceState(history.state,"",u)}d.addEventListener("click",e=>{const a=e.target.closest?.("a.lingua");if(a)a.hash=location.hash})})()</script><link rel="alternate" hreflang="en" href="https://tyagow.dev/research/"><link rel="alternate" hreflang="pt-BR" href="https://tyagow.dev/pt/research/"><link rel="alternate" hreflang="x-default" href="https://tyagow.dev/research/"><meta property="og:locale" content="en_US"><!--/i18n-->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Two US patents and two papers on language models</title>
 <meta name="description" content="In 2021 my team had GPT-3 writing exam questions, 20 months before ChatGPT. Answer one of them.">
@@ -20,9 +20,9 @@
 <link rel="preload" href="../mona-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../site.css">
 <noscript><style>nav { position: absolute; } video { display: none; } .dive, .stage { height: auto; } .stage { position: relative; min-height: 100vh; padding: 30vh var(--edge) 60px; } .line { position: relative; inset: auto; margin-top: 1em; } .line:not(.name) { visibility: visible; font-size: clamp(24px, 2.6vw, 40px); } .quiz { display: none; }</style></noscript>
-</head>
+<!--i18n--><style>.lingua{margin-left:auto}.lingua b{display:none;font-weight:inherit}@media(max-width:700px){nav:has(a:nth-of-type(5)){gap:13px;font-size:15px}.lingua span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.lingua b{display:inline;text-decoration:inherit}}</style><!--/i18n--></head>
 <body>
-<nav aria-label="Page" class=bar><a href="../">Tiago Almeida</a><a href="../#everything">Everything I made</a></nav>
+<nav aria-label="Page" class=bar><a href="../">Tiago Almeida</a><a href="../#everything">Everything I made</a><!--i18n--><a class="lingua" href="/pt/research/?lang=pt" hreflang="pt-BR" lang="pt-BR" title="Ver em português"><span>Português</span><b aria-hidden="true">PT</b></a><!--/i18n--></nav>
 <main class="sub">
 <section class="research wrap" id="research">
   <h1 class="t">What my team built with language models in 2021</h1>

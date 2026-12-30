@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><!--i18n--><script>(()=>{const d=document,u=new URL(location),q=u.searchParams.get("lang");let s;try{if(q==="pt"||q==="en")localStorage.setItem("lingua",q);s=localStorage.getItem("lingua")}catch{}s=q||s;let z="";try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch{}if(s?s==="pt":/^(Brazil\/|Europe\/Lisbon|Portugal|Atlantic\/(Azores|Madeira|Cape_Verde)|Africa\/(Luanda|Maputo|Bissau|Sao_Tome)|America\/(Sao_Paulo|Araguaina|Bahia|Belem|Boa_Vista|Campo_Grande|Cuiaba|Eirunepe|Fortaleza|Maceio|Manaus|Noronha|Porto_Acre|Porto_Velho|Recife|Rio_Branco|Santarem))/.test(z)||/^pt/i.test(navigator.language||"")){u.searchParams.delete("lang");d.documentElement.style.visibility="hidden";location.replace("/pt"+u.pathname+u.search+u.hash);return}if(q){u.searchParams.delete("lang");history.replaceState(history.state,"",u)}d.addEventListener("click",e=>{const a=e.target.closest?.("a.lingua");if(a)a.hash=location.hash})})()</script><link rel="alternate" hreflang="en" href="https://tyagow.dev/physics/"><link rel="alternate" hreflang="pt-BR" href="https://tyagow.dev/pt/physics/"><link rel="alternate" hreflang="x-default" href="https://tyagow.dev/physics/"><meta property="og:locale" content="en_US"><!--/i18n-->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The track is smooth. The train still jolts.</title>
 <meta name="description" content="Turn a sheet of paper and feel the jolt hidden in the math of a particle collision. Seven findings from a team of AI agents, and the one that peeked.">
@@ -71,10 +71,10 @@ body.sem3d #fio ol,body.sem3d #g{display:none}
 @media (min-width:821px) and (max-height:840px){.lista i{height:14.6vh}.lista a span{font-size:14px;line-height:1.36}.lista a strong{font-size:17px}.t h1{font-size:clamp(38px,4vw,60px)}.t p{font-size:17px;margin-top:14px}}
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}#ach[open]{animation:none}}
 </style>
-</head>
+<!--i18n--><style>nav .lingua{margin-left:auto;order:9}.lingua b{display:none;font-weight:inherit}@media(max-width:700px){nav{gap:15px;font-size:14.5px;white-space:nowrap}.lingua span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.lingua b{display:inline}}</style><!--/i18n--></head>
 <body data-state="turn">
 <canvas id="g" aria-hidden="true"></canvas><div id="veu"></div><canvas id="d" tabindex="0" role="slider" aria-label="Drag left or right" aria-valuemin="-42" aria-valuemax="42" aria-valuenow="40"></canvas>
-<nav aria-label="Page"><a href="../">Tiago Almeida</a><a href="#" id="inicio">Physics</a></nav>
+<nav aria-label="Page"><a href="../">Tiago Almeida</a><a href="#" id="inicio">Physics</a><!--i18n--><a class="lingua" href="/pt/physics/?lang=pt" hreflang="pt-BR" lang="pt-BR" title="Ver em português"><span>Português</span><b aria-hidden="true">PT</b></a><!--/i18n--></nav>
 <main>
 <div class="t" aria-live="polite"><h1>Turn the sheet</h1><p>Two gluons collide, and three fly out along it. In one position the math jolts. We can tell you where, and how hard.</p></div>
 <div id="num"><strong></strong><span></span></div>

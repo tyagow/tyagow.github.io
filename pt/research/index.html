@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><!--i18n--><base href="/research/"><script>(()=>{const d=document,u=new URL(location),q=u.searchParams.get("lang");let s;try{if(q==="pt"||q==="en")localStorage.setItem("lingua",q);s=localStorage.getItem("lingua")}catch{}s=q||s;if(q){u.searchParams.delete("lang");history.replaceState(history.state,"",u)}d.addEventListener("click",e=>{const a=e.target.closest?.("a.lingua");if(a)a.hash=location.hash})})()</script><link rel="alternate" hreflang="en" href="https://tyagow.dev/research/"><link rel="alternate" hreflang="pt-BR" href="https://tyagow.dev/pt/research/"><link rel="alternate" hreflang="x-default" href="https://tyagow.dev/research/"><meta property="og:locale" content="pt_BR"><!--/i18n-->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Duas patentes americanas e dois artigos sobre modelos de linguagem</title>
+<meta name="description" content="Em 2021 meu time já tinha o GPT-3 escrevendo questões de prova, 20 meses antes do ChatGPT. Responda a uma delas.">
+<meta name="theme-color" content="#0b1118">
+<link rel="canonical" href="https://tyagow.dev/pt/research/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tyagow.dev/pt/research/">
+<meta property="og:title" content="Duas patentes americanas e dois artigos sobre modelos de linguagem">
+<meta property="og:description" content="Em 2021 meu time já tinha o GPT-3 escrevendo questões de prova, 20 meses antes do ChatGPT. Responda a uma delas.">
+<meta property="og:image" content="https://tyagow.dev/research/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.png" type="image/png">
+<link rel="apple-touch-icon" href="../icon.png">
+<link rel="preload" href="../mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<noscript><style>nav { position: absolute; } video { display: none; } .dive, .stage { height: auto; } .stage { position: relative; min-height: 100vh; padding: 30vh var(--edge) 60px; } .line { position: relative; inset: auto; margin-top: 1em; } .line:not(.name) { visibility: visible; font-size: clamp(24px, 2.6vw, 40px); } .quiz { display: none; }</style></noscript>
+<!--i18n--><style>.lingua{margin-left:auto}.lingua b{display:none;font-weight:inherit}@media(max-width:700px){nav:has(a:nth-of-type(5)){gap:13px;font-size:15px}.lingua span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.lingua b{display:inline;text-decoration:inherit}}</style><!--/i18n--></head>
+<body>
+<nav aria-label="Página" class=bar><a href="/pt/">Tiago Almeida</a><a href="/pt/#everything">Tudo o que eu fiz</a><!--i18n--><a class="lingua" href="/research/?lang=en" hreflang="en" lang="en" title="See it in English"><span>English</span><b aria-hidden="true">EN</b></a><!--/i18n--></nav>
+<main class="sub">
+<section class="research wrap" id="research">
+  <h1 class="t">O que o meu time criou com modelos de linguagem em 2021</h1>
+  <div class="race">
+    <p class="lead">O Catalog lê um livro didático e diz a qual item do currículo cada parte corresponde. Demos o mesmo livro de biologia ao Catalog e a uma pessoa com experiência em ensinar ciências.</p>
+    <dl>
+      <div><dt>A pessoa <b>520 minutos</b></dt><dd><i style="width:100%"></i></dd></div>
+      <div><dt>O Catalog <b>uns 2 minutos</b></dt><dd><i style="width:.385%"></i></dd></div>
+    </dl>
+    <p class="note">O padrão certo estava nas três primeiras sugestões do Catalog em <b>77%</b> das vezes. Com a pessoa, foram <b>70%</b>.</p>
+  </div>
+  <div class="gen">
+    <figure>
+      <picture><source media="(max-width: 700px)" srcset="../generate-m.webp" width="840" height="740"><img src="../generate.webp" width="1270" height="1038" loading="lazy" alt="A tela do Generate: uma questão de enfermagem escrita pelo modelo, oito respostas possíveis para escolher e medidas de qualidade ao lado" style="background:url(data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAAAQAwCdASokAB0APxGEuVcsKCWjpWgBgCIJaQAAKYXNOAAA/u9qL/7SH+t9+75paACt4AAA) center/cover"></picture>
+      <figcaption>O Generate em 11 de março de 2021. O ChatGPT foi lançado em 30 de novembro de 2022.</figcaption>
+    </figure>
+    <div class="say">
+      <p>Na Finetune eu liderei o time de inovação que criou o Catalog e o Generate. No Generate, o modelo escreve uma questão de prova, e uma pessoa escolhe a resposta certa e três erradas, e depois edita.</p>
+      <p>Uma pessoa especialista fez 50 questões de enfermagem com ele, em 2,7 minutos cada. À mão, a estimativa era de 20 a 30 minutos.</p>
+      <p>A mesma pessoa avaliou 80 questões sem saber quais 40 vinham da IA. Nota mediana: 6 de 7 para as escritas por pessoas, 5,5 para as da IA.</p>
+    </div>
+  </div>
+  <div class="quiz">
+    <p class="lead">O nosso modelo escreveu esta questão em 2021, com as quatro respostas. Aqui ela está traduzida do inglês. O que você responde?</p>
+    <p class="ask" id="ask">Uma mulher de 80 anos cai da cadeira de rodas no chão da sala de espera da clínica. Ela usa oxigênio e tem uma sonda vesical de demora. A enfermeira começa a preparar os equipamentos e a fazer perguntas para avaliar as queixas da paciente. Ao avaliar esta paciente, a principal preocupação da enfermeira é:</p>
+    <div class="options" role="group" aria-labelledby="ask">
+      <button type="button">Nível e local da dor</button>
+      <button type="button" data-right>Respiração e estado respiratório</button>
+      <button type="button">Enchimento capilar e sensibilidade em todas as extremidades</button>
+      <button type="button">Estado mental</button>
+    </div>
+    <p class="reply" aria-live="polite"></p>
+  </div>
+</section>
+<section class="docs" id="papers">
+  <div class="wrap">
+    <h2>Coinventor de duas patentes americanas, coautor de dois artigos</h2>
+    <ul>
+      <li><a href="https://patents.google.com/patent/US12277870B2/en">
+        <span class="page"><img src="../doc-patent-1.webp" width="900" height="1165" loading="lazy" alt="Primeira página da patente US 12,277,870 B2" style="background:url(data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAAAwBACdASocACQAPxF6sFKsJ6QiqqoBgCIJaQAATLscy4N0YTVzoaOxqgAA/u9KGr824M/3eFd5fUssBwHNwPiZC6ut+agAAAA=) center/cover"><i style="left:32.3%;top:26.1%;width:13.4%;height:1.4%"></i></span> <strong>Como agrupar questões de exemplo para um modelo de linguagem escrever boas questões novas</strong><span>US 12,277,870, abril de 2025.</span></a></li>
+      <li><a href="https://patents.google.com/patent/US12688368B2/en">
+        <span class="page"><img src="../doc-patent-2.webp" width="900" height="1160" loading="lazy" alt="Primeira página da patente US 12,688,368 B2" style="background:url(data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAABQAwCdASocACQAPxF4r1GsJy6iqqwB0CIJaQAASxOY4HI/QAD+70oaOTrSpHzXNPRUVly7ENVstO6d0v0mrAAA) center/cover"><i style="left:32.3%;top:23.5%;width:13.4%;height:1.4%"></i></span> <strong>Como ligar qualquer conteúdo a um conjunto de padrões pelo significado</strong><span>US 12,688,368, julho de 2026. O <span class="one">GPT-3</span> é citado no texto.</span></a></li>
+      <li><a href="https://educationaldatamining.org/EDM2021/virtual/static/pdf/EDM21_paper_271.pdf">
+        <span class="page"><img src="../doc-paper-1.webp" width="900" height="1165" loading="lazy" alt="Primeira página do artigo Generate" style="background:url(data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADwAwCdASocACQAPxF6tlMsJ6UipWzJgCIJaQAAJ6TG/JNxTk+G07AAAP7u864YVitE9fUhhNM9Ymy3uAO/RuAAAAA=) center/cover"><i style="left:64.3%;top:10.9%;width:13.1%;height:1.8%"></i></span> <strong>Generate: um modelo escreve a questão de prova, uma pessoa decide</strong><span>Educational Data Mining, 2021. Com Saad Khan e Jesse Hamer.</span></a></li>
+      <li><a href="https://educationaldatamining.org/EDM2021/virtual/static/pdf/EDM21_paper_274.pdf">
+        <span class="page"><img src="../doc-paper-2.webp" width="900" height="1165" loading="lazy" alt="Primeira página do artigo Catalog" style="background:url(data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAAAQBACdASocACQAPxF4tVMsJyWipWzJgCIJaQAAJ6TlXr8qseldhlt4AAD+7vOuGFYrRPVBPGeOufe8Wk9YFBeaAAA=) center/cover"><i style="left:74.8%;top:10.9%;width:13.1%;height:1.8%"></i></span> <strong>Catalog: um modelo liga um livro didático aos padrões de ensino</strong><span>Educational Data Mining, 2021. Com Saad Khan, Joshua Rosaler e Jesse Hamer.</span></a></li>
+    </ul>
+  </div>
+</section>
+<a class="nxt" href="/pt/team/"><span class="wrap"><small>A seguir</small>O que a gente mudou na Filterbuy</span></a>
+</main>
+<footer>
+  <div class="wrap">
+    <ul>
+      <li><a href="https://x.com/partiu">X</a></li>
+      <li><a href="https://www.linkedin.com/in/tyagow/">LinkedIn</a></li>
+      <li><a href="https://github.com/tyagow">GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="../site.pt.js"></script>
+<script>
+/* The question that the model wrote in 2021. */
+{
+  const quiz = document.querySelector('.quiz'), all = [...quiz.querySelectorAll('button')], reply = quiz.querySelector('.reply');
+  all.forEach((b) => b.addEventListener('click', () => {
+    const right = 'right' in b.dataset;
+    if (quiz.classList.contains('done')) return;
+    quiz.classList.add('done'); all.forEach((o) => { o.ariaDisabled = 'true'; if ('right' in o.dataset) o.classList.add('right'); });
+    if (!right) b.classList.add('wrong');
+    reply.textContent = (right ? 'Isso, essa é a resposta do nosso artigo.' : 'A resposta do nosso artigo é “breathing” (a respiração).') + ' A gente publicou essa pergunta lá em junho de 2021.';
+  }));
+}
+</script>
+</body>
+</html>

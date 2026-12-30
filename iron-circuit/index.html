@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><!--i18n--><script>(()=>{const d=document,u=new URL(location),q=u.searchParams.get("lang");let s;try{if(q==="pt"||q==="en")localStorage.setItem("lingua",q);s=localStorage.getItem("lingua")}catch{}s=q||s;let z="";try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch{}if(s?s==="pt":/^(Brazil\/|Europe\/Lisbon|Portugal|Atlantic\/(Azores|Madeira|Cape_Verde)|Africa\/(Luanda|Maputo|Bissau|Sao_Tome)|America\/(Sao_Paulo|Araguaina|Bahia|Belem|Boa_Vista|Campo_Grande|Cuiaba|Eirunepe|Fortaleza|Maceio|Manaus|Noronha|Porto_Acre|Porto_Velho|Recife|Rio_Branco|Santarem))/.test(z)||/^pt/i.test(navigator.language||"")){u.searchParams.delete("lang");d.documentElement.style.visibility="hidden";location.replace("/pt"+u.pathname+u.search+u.hash);return}if(q){u.searchParams.delete("lang");history.replaceState(history.state,"",u)}d.addEventListener("click",e=>{const a=e.target.closest?.("a.lingua");if(a)a.hash=location.hash})})()</script><link rel="alternate" hreflang="en" href="https://tyagow.dev/iron-circuit/"><link rel="alternate" hreflang="pt-BR" href="https://tyagow.dev/pt/iron-circuit/"><link rel="alternate" hreflang="x-default" href="https://tyagow.dev/iron-circuit/"><meta property="og:locale" content="en_US"><!--/i18n-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Same task, twice</title>
 <meta name="description" content="Open weight models on my two Macs made one racing game. GPT-6.3 Astra and Claude Opus 5.6 got the same task and started from zero. Pull the line, then race in both.">
@@ -19,7 +19,7 @@
 <meta name="theme-color" content="#0b1118">
 <link rel="preload" href="../mona-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../jogo.css">
-</head>
+<!--i18n--><style>.top .lingua{float:right}.lingua b{display:none}</style><!--/i18n--></head>
 <body>
 <main>
 <section class="stage duel">
@@ -27,7 +27,7 @@
   <div class="film two" style="--at: 30%"><video muted loop autoplay playsinline poster="cloud.jpg" data-wide="cloud.mp4" data-tall="cloud-tall.mp4" data-tall-poster="cloud-tall.jpg" aria-label="A race on a bridge at night, seen from above: a white car leaves three others behind in the rain, and lightning hits the road" style="background:url(data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAAAwBgCdASokABQAPwl0sVArpySiqq35cCEJQBOmcBA/LgxY1idtRSMLi9gYrgRRzpVnxgToXlfyfXUAAP7L9dUsbD+5UNPNicdXUlExzxrlfwng/imHuSmXNEQ3c5XrBt1gj7N7tY61oaW4YZPkeJ8RsNewu2YRmJzwSGgA) center/cover"></video><noscript><img src="cloud.jpg" alt="A race on a bridge at night, seen from above: a white car leaves three others behind in the rain, and lightning hits the road"></noscript></div>
   <input class="pull" type="range" min="0" max="100" step="0.1" value="50" aria-label="Move the line between the two games">
   <div class="rule"></div>
-  <div class="top"><div class="wrap"><a href="../">Tiago Almeida</a><h1>Same task, twice</h1></div></div>
+  <div class="top"><div class="wrap"><!--i18n--><a class="lingua" href="/pt/iron-circuit/?lang=pt" hreflang="pt-BR" lang="pt-BR" title="Ver em português"><span>Português</span><b aria-hidden="true">PT</b></a><!--/i18n--><a href="../">Tiago Almeida</a><h1>Same task, twice</h1></div></div>
   <div class="sides wrap"><div class=keys><b>Open weight models, on my two Macs</b><p>Qwen4 35B and Qwen3.8 Flash</p><a class="go" href="https://iron-circuit-five.vercel.app">Race this one</a><p class=only>To play it, open this page on a computer.</p></div><div><b>Two models in the cloud</b><p>GPT-6.3 Astra and Claude Opus 5.6</p><a class="go" href="https://iron-circuit-blackout.vercel.app">Race this one</a></div></div>
 </section>
 <section class="facts wrap">
@@ -49,7 +49,7 @@
   <p class="fine">I counted the lines on 27 December 2026 with git blame, without the three.js library and the tests. This is one task and two tries, so it says little about these models in other work. Both films show the race from the camera of the game, but closer, and a program drives.</p>
 </section>
 </main>
-<footer><div class="wrap"><a href="../#work">See the other things I make with AI agents</a></div></footer>
+<footer><div class="wrap"><a href="../#everything">See the other things I make with AI agents</a></div></footer>
 <script src="../jogo.js"></script>
 </body>
 </html>

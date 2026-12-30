@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><!--i18n--><base href="/iron-circuit/"><script>(()=>{const d=document,u=new URL(location),q=u.searchParams.get("lang");let s;try{if(q==="pt"||q==="en")localStorage.setItem("lingua",q);s=localStorage.getItem("lingua")}catch{}s=q||s;if(q){u.searchParams.delete("lang");history.replaceState(history.state,"",u)}d.addEventListener("click",e=>{const a=e.target.closest?.("a.lingua");if(a)a.hash=location.hash})})()</script><link rel="alternate" hreflang="en" href="https://tyagow.dev/iron-circuit/"><link rel="alternate" hreflang="pt-BR" href="https://tyagow.dev/pt/iron-circuit/"><link rel="alternate" hreflang="x-default" href="https://tyagow.dev/iron-circuit/"><meta property="og:locale" content="pt_BR"><!--/i18n-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A mesma tarefa, duas vezes</title>
+<meta name="description" content="Modelos abertos, nos meus dois Macs, fizeram um jogo de corrida. O GPT-6.3 Astra e o Claude Opus 5.6 receberam a mesma tarefa e começaram do zero. Puxe a linha e depois corra nos dois.">
+<link rel="canonical" href="https://tyagow.dev/pt/iron-circuit/">
+<link rel="icon" href="../icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tyagow.dev/pt/iron-circuit/">
+<meta property="og:title" content="A mesma tarefa, duas vezes">
+<meta property="og:description" content="Modelos abertos, nos meus dois Macs, fizeram um jogo de corrida. O GPT-6.3 Astra e o Claude Opus 5.6 receberam a mesma tarefa e começaram do zero. Puxe a linha e depois corra nos dois.">
+<meta property="og:image" content="https://tyagow.dev/pt/iron-circuit/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="O mesmo jogo de corrida feito duas vezes: um deserto de dia à esquerda, uma ponte na tempestade à direita">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1118">
+<link rel="preload" href="../mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../jogo.css">
+<!--i18n--><style>.top .lingua{float:right}.lingua b{display:none}</style><!--/i18n--></head>
+<body>
+<main>
+<section class="stage duel">
+  <div class="film one"><video muted loop autoplay playsinline poster="open.jpg" data-wide="open.mp4" data-tall="open-tall.mp4" data-tall-poster="open-tall.jpg" aria-label="Uma corrida no deserto, vista de cima: um carro bege tira os rivais da pista a tiros, de dia" style="background:url(data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAABQBQCdASokABQAPvlsr1AqpqSitVv8AVAfCWUAxNgg0lVq8GwePK6VwadjUFfOL6PkLaAA/ujQQ8DTVUCg7bnNKsgs5BMI0foD8K9cghiWYUNdnn1f7z15YJZsLgX1I0K34NObxn25oXmYRkDy7voCud/NAAAA) center/cover"></video><noscript><img src="open.jpg" alt="Uma corrida no deserto, vista de cima: um carro bege tira os rivais da pista a tiros, de dia"></noscript></div>
+  <div class="film two" style="--at: 30%"><video muted loop autoplay playsinline poster="cloud.jpg" data-wide="cloud.mp4" data-tall="cloud-tall.mp4" data-tall-poster="cloud-tall.jpg" aria-label="Uma corrida numa ponte à noite, vista de cima: um carro branco deixa outros três para trás na chuva, e um raio cai na pista" style="background:url(data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAAAwBgCdASokABQAPwl0sVArpySiqq35cCEJQBOmcBA/LgxY1idtRSMLi9gYrgRRzpVnxgToXlfyfXUAAP7L9dUsbD+5UNPNicdXUlExzxrlfwng/imHuSmXNEQ3c5XrBt1gj7N7tY61oaW4YZPkeJ8RsNewu2YRmJzwSGgA) center/cover"></video><noscript><img src="cloud.jpg" alt="Uma corrida numa ponte à noite, vista de cima: um carro branco deixa outros três para trás na chuva, e um raio cai na pista"></noscript></div>
+  <input class="pull" type="range" min="0" max="100" step="0.1" value="50" aria-label="Mova a linha entre os dois jogos">
+  <div class="rule"></div>
+  <div class="top"><div class="wrap"><!--i18n--><a class="lingua" href="/iron-circuit/?lang=en" hreflang="en" lang="en" title="See it in English"><span>English</span><b aria-hidden="true">EN</b></a><!--/i18n--><a href="/pt/">Tiago Almeida</a><h1>A mesma tarefa, duas vezes</h1></div></div>
+  <div class="sides wrap"><div class=keys><b>Modelos abertos, nos meus dois Macs</b><p>Qwen4 35B e Qwen3.8 Flash</p><a class="go" href="https://iron-circuit-five.vercel.app">Corra neste</a><p class=only>Para jogar, abra esta página num computador.</p></div><div><b>Dois modelos na nuvem</b><p>GPT-6.3 Astra e Claude Opus 5.6</p><a class="go" href="https://iron-circuit-blackout.vercel.app">Corra neste</a></div></div>
+</section>
+<section class="facts wrap">
+  <p class="lead">Pedi uma corrida em que os carros têm armas. Modelos que qualquer pessoa pode baixar escreveram o primeiro jogo. Uma semana depois dei a mesma tarefa a dois modelos na nuvem, e eles começaram do zero.</p>
+  <p class="lead">Dá para jogar os dois jogos.</p>
+  <table>
+    <thead><tr><th></th><th scope="col">Modelos abertos</th><th scope="col">Nuvem</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Linhas de código no jogo</th><td><b>24.542</b></td><td><b>11.726</b></td></tr>
+      <tr><th scope="row">Quem escreveu</th><td>Qwen4 35B: 89%<br>Qwen3.8 Flash: 11%</td><td>GPT-6.3 Astra: 84%<br>Claude Opus 5.6: 16%</td></tr>
+      <tr><th scope="row">Onde os modelos rodaram</th><td>Nos meus dois MacBooks</td><td>Na nuvem</td></tr>
+      <tr><th scope="row">Quem deu as ordens</th><td>Claude Opus</td><td>Claude Opus</td></tr>
+      <tr><th scope="row">Quando</th><td>16 a 19 de dezembro de 2026</td><td>26 de dezembro de 2026, e 19 minutos do dia 27</td></tr>
+      <tr><th scope="row">Para jogar</th><td>Precisa de teclado</td><td>Teclado, ou celular deitado</td></tr>
+    </tbody>
+  </table>
+  <p class="ask">Em qual você correria de novo?</p>
+  <p class="acts"><a class="go desk" href="https://iron-circuit-five.vercel.app">Corra no primeiro</a><a class="go" href="https://iron-circuit-blackout.vercel.app">Corra no segundo</a><button class="go share" type="button">Mande para um amigo</button></p>
+  <p class="fine">Contei as linhas em 27 de dezembro de 2026 com o git blame, sem a biblioteca three.js e sem os testes. É uma tarefa e duas tentativas, então diz pouco sobre esses modelos em outros trabalhos. Os dois filmes mostram a corrida pela câmera do jogo, só que mais perto, e um programa dirige.</p>
+</section>
+</main>
+<footer><div class="wrap"><a href="/pt/#everything">Veja as outras coisas que eu faço com agentes de IA</a></div></footer>
+<script src="../jogo.pt.js"></script>
+</body>
+</html>
