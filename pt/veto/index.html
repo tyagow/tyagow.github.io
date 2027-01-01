@@ -25,35 +25,32 @@ a:hover{text-decoration-thickness:2px}
 .in{width:min(1280px,100% - 96px);margin-inline:auto}
 mark{background:var(--mark);color:inherit;padding:.06em .12em;margin:0 -.12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 
-/* the wall */
-.top{min-height:100vh;min-height:100svh;background:var(--fog);transition:background-color .7s}
-.top.is-cut{background:var(--air);min-height:0}
-header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 48px;align-items:end;padding:34px 0 26px}
-h1{margin:0;font-weight:700;font-size:34px;line-height:1.14;letter-spacing:-.018em;max-width:23em;text-wrap:balance}
+/* the top: the whole AI answer beside the one sentence */
+header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 48px;align-items:end;padding:30px 0 24px}
+h1{margin:0;font-weight:700;font-size:30px;line-height:1.16;letter-spacing:-.018em;max-width:25em;text-wrap:balance}
 h1 b{color:var(--cut);font-weight:inherit}
 .do{display:flex;gap:26px;align-items:center;white-space:nowrap}
-button{font:inherit;font-weight:700;color:#fff;background:var(--ink);border:0;border-radius:4px;padding:13px 20px 14px;cursor:pointer;min-width:13.2em;text-align:left;display:flex;justify-content:space-between;gap:18px}
-button:hover{background:var(--cut)}
-button kbd{font:inherit;font-weight:500;opacity:.78}
-.stage{position:relative;overflow:hidden;border-top:1px solid var(--rule)}
-.top.is-cut .stage{border-color:transparent}
-.wall{padding:22px 0 40px;font-family:-apple-system,"SF Pro Text",system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:18px;line-height:1.5;color:#39464a}
+.pair{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,12fr);gap:0 48px;align-items:start}
+.tag{margin:0;padding:12px 0 10px;border-top:3px solid var(--ink);font-size:17px;line-height:1.35;color:var(--soft)}
+.tag b{color:var(--ink);font-size:24px;letter-spacing:-.015em;font-weight:800}
+.roll{display:none}
+.box{position:relative;background:var(--fog)}
+.wall{padding:22px 26px 24px;font-family:-apple-system,"SF Pro Text",system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:15.5px;line-height:1.5;color:#39464a}
 .wall p,.wall ul{margin:0 0 .7em}
+.wall>:last-child{margin-bottom:0}
 .wall h3{font-size:1.06em;margin:1em 0 .35em;line-height:1.3}
 .wall ul{padding-left:1.3em}
 .wall li{margin:.12em 0}
-.w{background:linear-gradient(var(--cut),var(--cut)) 0 56%/0 2px no-repeat;transition:background-size .5s cubic-bezier(.3,0,.2,1),color .35s}
-.cutting .w{background-size:100% 2px;color:#8b9697}
-.wall mark{background:none;padding:0;margin:0}
-.cutting .wall mark{background:var(--mark);color:var(--ink);box-shadow:0 0 0 2px var(--mark)}
-.result{padding:44px 0 56px}
-.sentence{margin:0;font-weight:800;font-size:clamp(42px,7.1vw,106px);line-height:.98;letter-spacing:-.034em;word-spacing:.05em;max-width:11.8em;text-wrap:balance}
-.sentence mark,.need mark,.fly{background:linear-gradient(var(--mark),var(--mark)) 0 54%/100% 66% no-repeat}
-.proof{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px 32px;margin-top:46px}
-.need{grid-column:1/9;margin:0;padding-top:11px;border-top:1px solid var(--rule);font-size:clamp(23px,2.5vw,34px);line-height:1.25;font-weight:700;letter-spacing:-.016em;text-wrap:balance}
-.proof .note{grid-column:9/13;margin:0;padding-top:11px;border-top:1px solid var(--rule);font-size:16px;line-height:1.5;color:var(--soft)}
-[hidden]{display:none!important}
-.fly{position:fixed;left:0;top:0;margin:0;z-index:5;pointer-events:none;white-space:nowrap;transform-origin:0 0;padding:.06em .12em}
+.wall mark{color:var(--ink)}
+.sentence{margin:16px 0 0;font-weight:800;font-size:clamp(46px,5.1vw,76px);line-height:.98;letter-spacing:-.034em;word-spacing:.05em;text-wrap:balance}
+.sentence mark,.need mark{background:linear-gradient(var(--mark),var(--mark)) 0 54%/100% 66% no-repeat}
+.need{margin:24px 0 0;font-size:clamp(21px,1.9vw,27px);line-height:1.28;font-weight:700;letter-spacing:-.014em;text-wrap:balance}
+.get{display:inline-block;margin-top:28px;font-weight:700;font-size:20px;color:#fff;background:var(--cut);border-radius:4px;padding:15px 26px 16px;text-decoration:none}
+.get:hover{background:var(--ink)}
+.terms,.how{margin:12px 0 0;font-size:17px;line-height:1.45}
+.how{margin-top:6px;color:var(--soft)}
+.how b{color:var(--ink);white-space:nowrap}
+.note{margin:22px 0 0;padding-top:12px;border-top:1px solid var(--rule);font-size:15px;line-height:1.5;color:var(--soft)}
 
 /* the rest */
 section{padding:92px 0 0}
@@ -99,21 +96,27 @@ footer{margin-top:104px;border-top:1px solid var(--rule);padding:30px 0 56px;dis
 @media (max-width:900px){
   .in{width:calc(100% - 40px)}
   body{font-size:17px}
-  header{grid-template-columns:1fr;padding:22px 0 18px;gap:16px}
-  h1{font-size:26px}
-  .do{gap:12px 20px;flex-wrap:wrap}
-  button{min-width:0;padding:12px 16px 13px}
+  header{grid-template-columns:1fr;padding:14px 0 12px;gap:6px}
+  h1{font-size:21px}
+  .do{gap:8px 20px;flex-wrap:wrap;font-size:16px}
+  .pair{grid-template-columns:minmax(0,1fr)}
+  .tag{padding:7px 0 6px;font-size:14.5px;letter-spacing:-.01em}
+  .tag b{font-size:20px}
+  .roll{display:block;position:absolute;right:0;bottom:0;z-index:1;padding:5px 14px 7px;font-size:14px;color:var(--ink);background:var(--fog);pointer-events:none}
+  .box::after{content:"";position:absolute;inset:auto 0 0;height:44px;background:linear-gradient(#dfe4e400,var(--fog));pointer-events:none}
+  .wall{height:136px;overflow-y:auto;padding:12px 16px 36px;font-size:15px}
+  .result .tag{margin-top:14px}
+  .need{margin-top:12px;font-size:19px}
+  .get{display:block;text-align:center;margin-top:14px;font-size:19px}
+  .terms,.how{font-size:16px}
   .numbers,.two{grid-template-columns:1fr;margin-top:26px}
   .numbers ul{font-size:21px}
   .band{margin-top:72px;padding-bottom:56px}
   .band section{padding-top:56px}
   .none{font-size:21px}
-  .wall{font-size:16px;padding:16px 0 28px}
-  .result{padding:26px 0 40px}
-  .sentence{font-size:clamp(42px,13.2vw,76px);line-height:1}
-  .proof{margin-top:28px}
-  .proof,.lead,.beside{grid-template-columns:minmax(0,1fr)}
-  .proof .need,.proof .note,h2,.lead>div,.beside h2,.beside>div,.beside .slot{grid-column:1/-1}
+  .sentence{margin-top:4px;font-size:clamp(34px,10vw,72px);line-height:1}
+  .lead,.beside{grid-template-columns:minmax(0,1fr)}
+  h2,.lead>div,.beside h2,.beside>div,.beside .slot{grid-column:1/-1}
   .beside h2{margin-bottom:4px}
   tr{display:grid;grid-template-columns:1fr auto;border-top:1px solid var(--rule);padding:12px 0}
   th,td,td:last-child{border:0;padding:0;width:auto}
@@ -125,7 +128,6 @@ footer{margin-top:104px;border-top:1px solid var(--rule);padding:30px 0 56px;dis
   .hole p{font-size:15px}
   footer{margin-top:72px}
 }
-@media (hover:none){kbd{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <!--i18n--><style>.lingua b{display:none}.need mark[data-k="b"]{white-space:nowrap}@media(max-width:1180px) and (min-width:901px){.do{flex-wrap:wrap;max-width:27em}}</style><!--/i18n--></head>
@@ -136,14 +138,14 @@ footer{margin-top:104px;border-top:1px solid var(--rule);padding:30px 0 56px;dis
     <header>
       <h1><b>Veto</b> é um app grátis para Mac que corta o texto da IA até sobrar o que precisa de uma decisão sua.</h1>
       <div class="do">
-        <button type="button" id="cut" aria-controls="stage" hidden><span>Corte este aqui</span><kbd>⌥⇧P</kbd></button>
-        <a href="https://github.com/tyagow/veto/releases/latest">Baixar para Mac</a>
         <a href="https://github.com/tyagow/veto">Código no GitHub</a>
         <!--i18n--><a class="lingua" href="/veto/?lang=en" hreflang="en" lang="en" title="See it in English"><span>English</span><b aria-hidden="true">EN</b></a><!--/i18n-->
       </div>
     </header>
-    <div class="stage" id="stage">
-      <div class="wall" id="wall">
+    <div class="pair">
+      <div class="from">
+      <p class="tag"><b>324 palavras</b> de uma IA, no original em inglês</p>
+      <div class="box"><span class="roll" aria-hidden="true">role ↓</span><div class="wall" id="wall" tabindex="0" role="region" aria-label="A resposta inteira da IA, traduzida. O original tem 324 palavras em inglês">
         <p><span class="w">Ótima pergunta! Concluí uma revisão completa da migração do checkout e fico feliz em informar que, no geral, está tudo em excelente estado.</span> <span class="w">Abaixo segue um detalhamento do que foi feito, do que foi aprendido e de algumas recomendações que vale a pena considerar.</span></p>
         <h3><span class="w">Principais destaques</span></h3>
         <ul>
@@ -161,13 +163,16 @@ footer{margin-top:104px;border-top:1px solid var(--rule);padding:30px 0 56px;dis
           <li><span class="w">Agendar uma revisão de acompanhamento para alinhar as prioridades de longo prazo.</span></li>
         </ul>
         <p><span class="w">No geral, esta migração representa um avanço significativo para a experiência de checkout.</span> <span class="w">Me avise se quiser que eu me aprofunde em alguma dessas áreas ou que eu escreva a próxima fase do plano!</span></p>
+      </div></div>
       </div>
-      <div class="result" id="result" aria-live="polite">
+      <div class="result" id="result">
+        <p class="tag"><b>1 frase</b> do Veto, traduzida</p>
         <p class="sentence">O checkout novo funciona, mas <mark data-k="a">1.840 cartões salvos</mark> ficaram para trás</p>
-        <div class="proof">
-          <p class="need">Decida se manda um <mark data-k="b">e-mail</mark> aos <mark data-k="c">clientes afetados</mark> antes de <mark data-k="d">14&nbsp;de&nbsp;janeiro</mark></p>
-          <p class="note">Resposta real do Claude ao pedido que o Veto escreve, traduzida do inglês para esta página. O teste rodou no código do app em 25 de dezembro de 2026. O paredão original tem 324 palavras em inglês, e uma IA escreveu ele para esta página.</p>
-        </div>
+        <p class="need">Decida se manda um <mark data-k="b">e-mail</mark> aos <mark data-k="c">clientes afetados</mark> antes de <mark data-k="d">14&nbsp;de&nbsp;janeiro</mark></p>
+        <a class="get" href="https://github.com/tyagow/veto/releases/latest">Baixar o Veto para Mac</a>
+        <p class="terms">Grátis, código aberto, macOS 14 ou mais novo.</p>
+        <p class="how">Para usar: conecte uma IA nos ajustes, copie uma resposta longa e aperte <b>Option+Shift+C</b>.</p>
+        <p class="note">Resposta real do Claude ao pedido que o Veto escreve, traduzida do inglês para esta página. O teste rodou no código do app em 25 de dezembro de 2026. O paredão original tem 324 palavras em inglês, e uma IA escreveu ele para esta página.</p>
       </div>
     </div>
   </div>
@@ -296,44 +301,11 @@ cd veto
   <a href="https://github.com/tyagow/veto">github.com/tyagow/veto</a>
 </footer>
 <script>
-(function(){
-  var top=document.getElementById('top'),stage=document.getElementById('stage'),wall=document.getElementById('wall'),
-      result=document.getElementById('result'),btn=document.getElementById('cut'),label=btn.firstElementChild,
-      still=matchMedia('(prefers-reduced-motion: reduce)').matches,isCut=false,busy=false,timer;
-  btn.hidden=false;result.hidden=true;
-  function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
-  function marks(el){return [].slice.call(el.querySelectorAll('mark'))}
-  function box(el){return el.getClientRects()[0]}
-  async function cut(){
-    clearTimeout(timer);if(busy||isCut)return;busy=true;isCut=true;label.textContent='Cortando';btn.lastElementChild.hidden=true;
-    if(still){swap();return end()}
-    var from=stage.offsetHeight;
-    top.classList.add('cutting');
-    [].forEach.call(wall.querySelectorAll('.w'),function(s,i){s.style.transitionDelay=i*38+'ms'});
-    await wait(1850);
-    var a=marks(wall).map(function(m){return {k:m.dataset.k,r:box(m),f:parseFloat(getComputedStyle(m).fontSize),t:m.textContent}});
-    swap();
-    var to=stage.offsetHeight,b=marks(result),ease='cubic-bezier(.22,.8,.2,1)';
-    stage.animate([{height:from+'px'},{height:to+'px'}],{duration:700,easing:ease});
-    result.querySelector('.sentence').animate([{opacity:0},{opacity:1}],{duration:260,delay:120,fill:'backwards'});
-    result.querySelector('.note').animate([{opacity:0},{opacity:1}],{duration:300,delay:620,fill:'backwards'});
-    [].forEach.call(result.querySelectorAll('.need'),function(l){l.animate([{color:'transparent'},{color:'transparent',offset:.6},{color:getComputedStyle(l).color}],{duration:900})});
-    await Promise.all(b.map(function(m,i){
-      var r=box(m),s=a.find(function(x){return x.k===m.dataset.k}),f=parseFloat(getComputedStyle(m).fontSize),c=document.createElement('mark');
-      c.className='fly';c.textContent=s.t;c.style.font=getComputedStyle(m).font;document.body.appendChild(c);m.style.visibility='hidden';
-      return c.animate([{transform:'translate('+s.r.left+'px,'+s.r.top+'px) scale('+s.f/f+')'},{transform:'translate('+r.left+'px,'+r.top+'px) scale(1)'}],
-        {duration:720,easing:ease,fill:'both'}).finished.then(function(){m.style.visibility='';c.remove()});
-    }));
-    end();
-  }
-  function swap(){wall.hidden=true;result.hidden=false;top.classList.remove('cutting');top.classList.add('is-cut')}
-  function back(){if(busy)return;isCut=false;wall.hidden=false;result.hidden=true;top.classList.remove('is-cut');end()}
-  function end(){busy=false;label.textContent=isCut?'Mostrar o paredão':'Corte este aqui';btn.lastElementChild.hidden=isCut}
-  btn.addEventListener('click',function(){isCut?back():cut()});
-  addEventListener('keydown',function(e){if(e.altKey&&e.shiftKey&&e.code==='KeyP'){e.preventDefault();isCut?back():cut()}});
-  // Time to feel the wall, then it goes. Only when nobody scrolled away or asked for less motion.
-  if(!still)timer=setTimeout(function(){if(scrollY<80&&!document.hidden)cut()},4200);
-})();
+// Counts a press on the download link: page and language only, once per visit. No cookie, no name.
+(()=>{let sent=false;const q=new URLSearchParams(location.search),m=(q.get('utm_source')||'').toLowerCase(),
+  go=e=>{if(sent||e.button>1||!e.target.closest?.('a[href$="/veto/releases/latest"]'))return;sent=true;
+    navigator.sendBeacon('https://aberturas.flowy-train.workers.dev/',JSON.stringify({v:1,id:[...crypto.getRandomValues(new Uint8Array(8))].map(b=>b.toString(16).padStart(2,'0')).join(''),jogo:'site',pagina:(location.pathname.startsWith('/pt/')?'/pt':'')+'/veto/baixar',de:/^[a-z0-9-]{1,32}$/.test(m)?m:null,teste:q.has('teste')||navigator.webdriver?1:0,ficou:0}))};
+  addEventListener('click',go);addEventListener('auxclick',go)})();
 </script>
 <!--i18n--><script>(()=>{if(document.documentElement.style.visibility==='hidden')return;const u='https://aberturas.flowy-train.workers.dev/',q=new URLSearchParams(location.search),m=(q.get('utm_source')||'').toLowerCase(),id=[...crypto.getRandomValues(new Uint8Array(8))].map(b=>b.toString(16).padStart(2,'0')).join(''),send=ficou=>navigator.sendBeacon(u,JSON.stringify({v:1,id,jogo:'site',pagina:location.pathname.replace(/index\.html$/,''),de:/^[a-z0-9-]{1,32}$/.test(m)?m:null,teste:q.has('teste')||navigator.webdriver?1:0,ficou}));send(0);setTimeout(()=>send(1),30000)})()</script><!--/i18n--></body>
 </html>
