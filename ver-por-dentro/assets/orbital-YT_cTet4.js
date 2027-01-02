@@ -1,0 +1,52 @@
+import{Dt as e,O as t,an as n,ar as r,ct as i,in as a,io as o,ir as s,no as c,qt as l,ro as u,ta as d}from"./three.core-BYoksY3U.js";var f=`precision highp sampler3D; uniform sampler3D vol; uniform vec3 vMin,vTam,vN; uniform float qa,qb,qk,nq; uniform mat4 projectionMatrix;
+#ifdef CUBICA
+bool fina=true; // falso: leitura simples, para andar longe da superfície
+vec4 folha(vec3 q,float f){ if(!fina) return textureLod(vol,vec3(q.xy,(clamp(q.z*vN.z,.5,vN.z-.5)+f*vN.z)/(vN.z*nq)),0.); vec3 g=vec3(q.xy*vN.xy,clamp(q.z*vN.z,1.5,vN.z-1.5))-.5, i=floor(g), t=g-i, t2=t*t, t3=t2*t, w0=(1.-3.*t+3.*t2-t3)/6., w1=(4.-6.*t2+3.*t3)/6., w2=(1.+3.*t+3.*t2-3.*t3)/6., s0=w0+w1, p0=i-.5+w1/s0, p1=i+1.5+t3/6./(1.-s0); vec4 c=vec4(0.); for(int k=0;k<8;k++){ bvec3 b=bvec3((k&1)==1,(k&2)==2,(k&4)==4); vec3 p=mix(p0,p1,vec3(b)), w=mix(s0,1.-s0,vec3(b)); c+=w.x*w.y*w.z*textureLod(vol,vec3(p.xy/vN.xy,(p.z+f*vN.z)/(vN.z*nq)),0.); } return c; } // curva cúbica entre os pontos da grade: de perto a superfície sai lisa
+#else
+vec4 folha(vec3 q,float f){ return textureLod(vol,vec3(q.xy,(clamp(q.z*vN.z,.5,vN.z-.5)+f*vN.z)/(vN.z*nq)),0.); }
+#endif
+uniform vec4 corte; uniform float afasta;
+vec4 amostra(vec3 p){ vec3 q=(p-vMin)/vTam; if(any(lessThan(q,vec3(.004)))||any(greaterThan(q,vec3(.996)))) return vec4(0.); vec4 a=folha(q,qa); return qk>.002?mix(a,folha(q,qb),qk):a; }
+/** A pele se parte no plano; cada par é de um pedaço só e nunca é cortado: o antigo (g) anda com o pedaço que sai, o novo (b) fica. */
+vec4 leu(vec3 p){ if(afasta<=.001) return amostra(p); float d=dot(p,corte.xyz)-corte.w, some=min(1.,afasta*2.); vec4 fica=amostra(p), vai=amostra(p-corte.xyz*afasta); return vec4(d>afasta?vai.r-some*.6*(1.-smoothstep(0.,.9,d-afasta)):d>0.?0.:fica.r-some*.6*smoothstep(-.9,0.,d),vai.g,fica.b,fica.a); }
+bool caixa(vec3 ro,vec3 rd,out float a,out float b){ vec3 i=1./rd, u=(vMin-ro)*i, v=(vMin+vTam+max(corte.xyz,0.)*afasta-ro)*i, m=min(u,v), M=max(u,v); a=max(max(m.x,max(m.y,m.z)),0.); b=min(M.x,min(M.y,M.z)); return b>a; }
+#ifdef SALTA
+float anda(float v,float dt){ return max(dt,min(.4,abs(v)*.7)); }
+#else
+float anda(float v,float dt){ return dt; }
+#endif
+/** Só o trecho do raio onde pode haver superfície: canto vazio não gasta passo. O passo é medido em Å, igual em todo raio. */
+uniform vec3 pMin,pMax,meioN,raioN; uniform float passos,passo;
+bool zona(vec3 ro,vec3 rd,inout float a,inout float b){ vec3 d=corte.xyz*afasta, i=1./rd, u=(pMin+min(d,0.)-ro)*i, v=(pMax+max(d,0.)-ro)*i, m=min(u,v), M=max(u,v); a=max(a,max(m.x,max(m.y,m.z))); b=min(b,min(M.x,min(M.y,M.z))); return b>a; }
+bool ovo(vec3 ro,vec3 rd,inout float a,inout float b){ float p=1e9,q=-1e9; for(int k=0;k<2;k++){ vec3 o=(ro-meioN-(k==1?corte.xyz*afasta:vec3(0.)))/raioN, e=rd/raioN; float A=dot(e,e), B=dot(o,e), D=B*B-A*(dot(o,o)-1.); if(D>0.){ D=sqrt(D); p=min(p,(-B-D)/A); q=max(q,(D-B)/A); } if(afasta<=.001) break; } a=max(a,p); b=min(b,q); return b>a; }
+float fundura(vec3 p){ vec4 q=projectionMatrix*viewMatrix*modelo*vec4(p,1.); return clamp(q.z/q.w*.5+.5,0.,1.); }`,p=`float acha(vec3 ro,vec3 rd,float u,float w,float a,float b,int vezes){ bool cheio=b>0.;
+#ifdef SALTA
+ float m=w; for(int j=0;j<3;j++){ if(a*b>=0.) break; m=mix(u,w,clamp(a/(a-b),.04,.96)); float v=f(ro+rd*m); if((v>0.)==cheio){ w=m; b=v; } else { u=m; a=v; } } return m;
+#else
+ for(int j=0;j<vezes;j++){ float m=(u+w)*.5; if((f(ro+rd*m)>0.)==cheio) w=m; else u=m; } return w;
+#endif
+}
+// longe da superfície basta uma leitura por ponto; perto dela valem as oito, e a imagem é a mesma
+float pisa(vec3 p){
+#ifdef CUBICA
+ fina=false; float v=f(p); fina=true; if(abs(v)>.14) return v;
+#endif
+ return f(p); }
+#ifdef SALTA
+vec3 sobe(vec3 p,float h){ const vec2 k=vec2(1.,-1.); h*=.577; return (k.xyy*f(p+k.xyy*h)+k.yyx*f(p+k.yyx*h)+k.yxy*f(p+k.yxy*h)+k.xxx*f(p+k.xxx*h))*.866; } // para onde a nuvem adensa: 4 leituras em vez de 6
+#else
+vec3 sobe(vec3 p,float h){ return vec3(f(p+vec3(h,0.,0.))-f(p-vec3(h,0.,0.)),f(p+vec3(0.,h,0.))-f(p-vec3(0.,h,0.)),f(p+vec3(0.,0.,h))-f(p-vec3(0.,0.,h))); }
+#endif
+`,m=`varying vec3 vP,vO; uniform vec3 vMin,vTam; uniform vec4 corte; uniform float afasta; void main(){ vP=vMin+(position*.5+.5)*(vTam+max(corte.xyz,0.)*afasta); vO=(inverse(modelMatrix)*vec4(cameraPosition,1.)).xyz; vec4 q=projectionMatrix*modelViewMatrix*vec4(vP,1.); q.z=min(q.z,q.w*.99999); gl_Position=q; }`;function h({caixa:e,luz:n,nivel:i=.42,nivelPar:a=.42,cores:h=[[1,.62,.1],[.16,.8,1]],corPele:g=[.62,.78,1],dentro:_=[[0,0,0],[9,9,9]],passos:v=72,cubica:y=!1,salta:b=!1}){let x=e=>({value:new u(...e)}),S=e=>({value:e}),C={...n.uniforms,vol:S(e.textura),vMin:x(e.min),vTam:x(e.max.map((t,n)=>t-e.min[n])),vN:x(e.n),qa:S(0),qb:S(0),qk:S(0),nq:S(e.quadros),modelo:S(new s),nivel:S(i),nivelPar:S(a),corA:x(h[0]),corB:x(h[1]),corPele:x(g),meioN:x(_[0]),raioN:x(_[1]),par:S(new c(0,0)),aceso:S(new c(0,0)),pele:S(1),opaco:S(.5),passos:S(v),passo:S(.1),pMin:x(e.min),pMax:x(e.max),corte:S(new o(0,1,0,0)),afasta:S(0)},w=e.textura.image.data,[T,E,D]=e.n,O=Array.from({length:e.quadros},(t,n)=>{let r=[1e9,1e9,1e9],i=[-1e9,-1e9,-1e9];for(let e=0,t=4*n*T*E*D;e<D;e++)for(let n=0;n<E;n++)for(let o=0;o<T;o++,t+=4)Math.max(w[t+1],w[t+2])>a*255&&[o,n,e].forEach((e,t)=>{r[t]=Math.min(r[t],e),i[t]=Math.max(i[t],e)});return[r,i].map((t,n)=>t.map((t,r)=>e.min[r]+(t+(n?1.5:-.5))/e.n[r]*(e.max[r]-e.min[r])))}),k=Math.min(...C.vTam.value),A=new t(2,2,2),j=(e,t)=>{let i=new r(A,new d({uniforms:C,defines:{...y&&{CUBICA:1},...b&&{SALTA:1}},vertexShader:m,fragmentShader:`${n.GLSL} uniform mat4 modelo; ${f} varying vec3 vP,vO; ${e}`,side:1,...t}));return i.frustumCulled=!1,i.userData.atravessa=`nuvem: não é sólida`,i},M=j(`uniform float nivelPar,opaco; uniform vec2 par,aceso; uniform vec3 corA,corB; vec2 vale(vec3 p){ vec4 s=leu(p); return s.gb*step(.01,par); }
+float f(vec3 p){ vec2 v=vale(p)-nivelPar-(1.-par)*.55; return max(v.x,v.y); }
+${p}void main(){ vec3 rd=normalize(vP-vO); float a,b; if(!caixa(vO,rd,a,b)||!zona(vO,rd,a,b)) discard; float dt=max(passo,(b-a)/passos), x=a+dt*ruidoTela(gl_FragCoord.xy), ant=x, va=-1., vi=-1.; bool achou=false;
+ for(int i=0;i<96;i++){ if(float(i)>=passos||x>b) break; vi=pisa(vO+rd*x); if(vi>0.){ achou=true; break; } ant=x; va=vi; x+=anda(vi,dt); } if(!achou) discard;
+ x=acha(vO,rd,ant,x,va,vi,7);
+ vec3 p=vO+rd*x; float h=.17; vec3 N=-normalize(sobe(p,h)+1e-5); vec2 v=vale(p); float k=smoothstep(-.12,.12,v.y-v.x-((1.-par.y)-(1.-par.x))*.55); vec3 c=mix(corA,corB,k); float ac=mix(aceso.x,aceso.y,k);
+ gl_FragDepth=fundura(p); vec3 M=(modelo*vec4(p,1.)).xyz, vis=-rd; float fr=pow(1.-max(dot(N,vis),0.),2.); vec3 q=iluminar(c*c*.8,N,vis,M,1.,.5,ac,1.); gl_FragColor=vec4(q+c*fr*ac*.5,mix(opaco,1.,fr)); }`,{transparent:!0});M.renderOrder=3;let N=j(`uniform float nivel,pele; uniform vec3 corPele; float f(vec3 p){ return leu(p).r-nivel; }
+${p}void main(){ vec3 rd=normalize(vP-vO); float a,b; if(pele<.004||!caixa(vO,rd,a,b)||!ovo(vO,rd,a,b)) discard; float dt=max(passo,(b-a)/passos), x=a+dt*ruidoTela(gl_FragCoord.xy), ant=x, v0=f(vO+rd*x), pr=-1., T=1.; vec3 L=vec3(0.); int n=0;
+ for(int i=0;i<96;i++){ if(float(i)>=passos||x>b||n>3) break; float v=pisa(vO+rd*x); if(v*v0<0.){ bool entra=v>0.; float w=acha(vO,rd,ant,x,v0,v,6);
+   vec3 p=vO+rd*w; float h=.3; vec3 g=sobe(p,h), N=-normalize(g+1e-5); if(!entra) N=-N; float m=1.-smoothstep(.52,1.,length((p-(dot(p,corte.xyz)-corte.w>afasta*.5?corte.xyz*afasta:vec3(0.))-meioN)/raioN)), nv=clamp(abs(dot(N,rd)),0.,1.), fr=pow(1.-nv,2.6);
+   vec3 H=normalize(paraLuz-rd); float sp=n==0?pow(max(dot(N,H),0.),160.):0., df=max(dot(N,paraLuz),0.); float o=(entra?1.:.45)*m*pele*clamp(.030+.78*fr,0.,1.);
+   L+=T*(corPele*o*(.42+.95*df)+vec3(1.,.97,.92)*sp*.9*m*m*m*m*pele); T*=1.-o*.62; if(pr<0.) pr=w; n++; } v0=v; ant=x; x+=anda(v,dt); }
+ if(pr<0.) discard; gl_FragDepth=fundura(vO+rd*pr); gl_FragColor=vec4(L,1.-T); }`,{transparent:!0,depthWrite:!1,blending:5,blendEquation:100,blendSrc:201,blendDst:205});N.renderOrder=4;let P=new l;return P.add(M,N),{grupo:P,pares:(e,t,n=e,r=t)=>{C.par.value.set(e,t),C.aceso.value.set(n,r),M.visible=e>.01||t>.01},uniforms:C,set quadro(t){let n=Math.min(e.quadros-1,Math.max(0,t)),r=Math.min(Math.floor(n),Math.max(0,e.quadros-2));C.qa.value=r,C.qb.value=Math.min(e.quadros-1,r+1),C.qk.value=e.quadros>1?n-r:0;let[i,a]=O[r],[o,s]=O[C.qb.value];C.pMin.value.set(...i.map((e,t)=>Math.min(e,o[t]))),C.pMax.value.set(...a.map((e,t)=>Math.max(e,s[t])))},set forca(e){C.pele.value=e,N.visible=e>.004},atualizar({W:e,H:t}){P.updateMatrixWorld(),C.modelo.value.copy(P.matrixWorld);let n=Math.min(e,t)/Math.max(1,Math.min(globalThis.innerWidth||e,globalThis.innerHeight||t));C.passos.value=v*(n<.9?.6:n<1.2?.75:1),C.passo.value=k/C.passos.value}}}function g(t,o=40){let s=new n,c=new i(1,1,1,18,1,!0).translate(0,.5,0);s.index=c.index,s.setAttribute(`position`,c.attributes.position),s.setAttribute(`normal`,c.attributes.normal),s.instanceCount=0;let l=[4,4,4,3].map(e=>new Float32Array(o*e)),u=l.map((t,n)=>{let r=new a(t,n<3?4:3).setUsage(e);return s.setAttribute(`hA hB hC hD`.split(` `)[n],r),r}),f=`attribute vec4 hA,hB,hC; attribute vec3 hD; varying vec3 vN2,vM2,cA,cB; varying float vK,vL,vZ; void main(){ vec3 e=hB.xyz-hA.xyz; float l=max(length(e),1e-4); e/=l; vec3 a=normalize(cross(e,abs(e.y)<.9?vec3(0.,1.,0.):vec3(1.,0.,0.))), b=cross(e,a); vec3 p=hA.xyz+e*l*position.y+(a*position.x+b*position.z)*hA.w; if(hA.w<=0.) p=vec3(0.,0.,1e6); vN2=mat3(modelMatrix)*(a*normal.x+b*normal.z); vK=position.y; vL=hB.w; cA=hC.rgb; cB=hD; vec4 w=modelMatrix*vec4(p,1.); vM2=w.xyz; vec4 v=viewMatrix*w; vZ=-v.z; gl_Position=projectionMatrix*v; }`,p=new d({uniforms:t.uniforms,vertexShader:f,fragmentShader:`${t.GLSL} varying vec3 vN2,vM2,cA,cB; varying float vK,vL,vZ; void main(){ vec3 V=normalize(cameraPosition-vM2); gl_FragColor=vec4(iluminar(mix(cA,cB,smoothstep(.49,.51,vK)),normalize(vN2),V,vM2,1.,.4,vL,vZ),1.); }`}),m=new r(s,p);return m.frustumCulled=!1,m.userData.fundo=t.materialSombra({vert:f,uniforms:t.uniforms}),m.layers.enable(t.CAMADA),m.userData.atravessa=`haste entre átomos`,{malha:m,poe(e,t,n,r,i,a,o=0){l[0].set([t[0],t[1],t[2],r],4*e),l[1].set([n[0],n[1],n[2],o],4*e),l[2].set([i[0],i[1],i[2],0],4*e),l[3].set(a,3*e),e>=s.instanceCount&&(s.instanceCount=e+1)},enviar(){for(let e of u)e.needsUpdate=!0}}}export{h as n,g as t};

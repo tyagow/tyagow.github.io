@@ -1,0 +1,1 @@
+var e=typeof location<`u`&&new URLSearchParams(location.search).get(`embed`)===`1`;function t(t,n){e&&(document.documentElement.classList.add(`embutido`),new IntersectionObserver(([e])=>{let r=e.isIntersecting;r?t.voltar():t.parar(),n(!r)},{threshold:.05}).observe(document.querySelector(`canvas.tela`)))}export{e as n,t};
